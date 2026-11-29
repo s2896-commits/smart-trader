@@ -64,10 +64,7 @@
     "exam_10_done"
   ],
   "ntfy_topic": "smax_trader_vip_999",
-  "banned": {
-    "LTC-USD": "2026-11-29 08:45",
-    "HBAR-USD": "2026-11-29 08:45"
-  },
+  "banned": {},
   "ban_ref": {},
   "elite_assets": [
     "BTC-USD",
@@ -81,9 +78,10 @@
   "radar_discovered": [
     "BTC (-1%)",
     "ETH (-1%)",
-    "ZEC (-3%)",
-    "SOL (-2%)",
-    "XRP (-1%)"
+    "SOL (-0%)",
+    "ZEC (-0%)",
+    "XRP (-2%)",
+    "NEAR (-2%)"
   ],
   "radar_total_scanned": 789,
   "scenarios_tested": 602952,
