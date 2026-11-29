@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+1.3%) • البطلان مسموحان",
-  "btc_24h_chg": 1.31,
+  "btc_regime_label": "🟢 صاعد (+1.6%) • البطلان مسموحان",
+  "btc_24h_chg": 1.56,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -69,7 +69,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "NEAR (+2%)"
+    "BTC (+2%)",
+    "ETH (+1%)",
+    "ZEC (+4%)",
+    "SOL (+2%)",
+    "HYPE (+5%)",
+    "XRP (+1%)"
   ],
   "radar_total_scanned": 789,
   "scenarios_tested": 602952,
@@ -82,7 +87,7 @@
       "role": "القائد الذكي v13.1",
       "status": "working",
       "stage": "🚦 BTC GREEN",
-      "bubble": "🟢 صاعد (+1.3%) • البطلان مسموحان"
+      "bubble": "🟢 صاعد (+1.6%) • البطلان مسموحان"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
