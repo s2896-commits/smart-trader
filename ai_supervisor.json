@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "YELLOW",
-  "btc_regime_label": "🟡 جاري فحص اتجاه البيتكوين...",
-  "btc_24h_chg": 0.0,
+  "btc_regime": "GREEN",
+  "btc_regime_label": "🟢 صاعد (+1.2%) • البطلان مسموحان",
+  "btc_24h_chg": 1.17,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -70,35 +70,33 @@
   ],
   "radar_discovered": [
     "ETH (+1%)",
-    "ZEC (+4%)",
-    "SOL (+2%)",
     "XRP (+1%)",
     "NEAR (+1%)"
   ],
   "radar_total_scanned": 789,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "قيعان باينانس (11) 🎯",
+  "market_mood": "خوف بالسوق (11) 🛡️",
   "last_win_toast": "🏁 بدأ امتحان v13.1 النظيف بـ 60.00 ر.س مع فرامل البيتكوين وفلتر ذيل الشمعة",
   "best_theory": "قناص القيعان المرتدة 🎯",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.1",
       "status": "working",
-      "stage": "🏁 امتحان 0/10",
-      "bubble": "فحص 789 عملة باينانس"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+1.2%) • البطلان مسموحان"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
-      "status": "scanning",
-      "stage": "🎯 فلتر مشدود",
+      "status": "working",
+      "stage": "🎯 نشط",
       "bubble": "قيعان مشددة مع 1H 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (20 ر.س)",
       "status": "working",
-      "stage": "💎 أولوية أولى",
-      "bubble": "انفجار الحيتان 3x (20 ر.س)"
+      "stage": "💎 نشط",
+      "bubble": "يعمل بالسوق الأخضر فقط 💎"
     },
     "ORVEN": {
       "role": "فزعة الطوارئ (20 ر.س)",
@@ -110,7 +108,7 @@
       "role": "درع الصبر + قفل السلة",
       "status": "working",
       "stage": "🛡️ درع 60 ر.س",
-      "bubble": "قفل السلة عند +0.70 ر.س 🛡️"
+      "bubble": "درع 60د + قفل السلة +0.70 🛡️"
     }
   }
 }
