@@ -2,7 +2,7 @@ import sqlite3, os, json, base64, threading, time, requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VERSION = "v13.0 (امتحان التخرج النظيف • 20 ر.س باينانس)"
+VERSION = "v13.1 (فرامل البيتكوين + الامتحان الصادق)"
 TZ = ZoneInfo("Asia/Riyadh")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "trades.db")
@@ -17,7 +17,6 @@ EXAM_TARGET = 10
 TRADE_SIZE_SAR = 20.0
 SCALE_FACTOR = 10.0
 FEE_PCT = 0.075  # عمولة باينانس الفورية بعد خصم 25% بعملة BNB
-MAX_LOSS_SAR = -0.30
 BASKET_TP_SAR = 0.70
 LOCK = threading.RLock()
 _dirty = False
@@ -36,10 +35,13 @@ DEFAULT_CFG = {
     "trade_size": TRADE_SIZE_SAR,
     "max_open": 3,
     "max_entries_per_scan": 2,
-    "max_hold_h": 5.0, "cooldown_min": 25,
+    "max_hold_h": 5.0, "cooldown_min": 30,
     "risk_mode": "medium",
     "paused": False,
     "exam_target": EXAM_TARGET,
+    "btc_regime": "YELLOW",
+    "btc_regime_label": "🟡 جاري فحص اتجاه البيتكوين...",
+    "btc_24h_chg": 0.0,
     "stoploss_guard_until": "",
     "disabled_theories": [
         "جدار الحيتان (Order Block) 🐋",
@@ -51,13 +53,13 @@ DEFAULT_CFG = {
     "vip_signal": {
         "symbol": "BTC-USD",
         "name": "بيتكوين (BTC)",
-        "theory": "انفجار الحيتان 3x 💎",
-        "score": 94,
+        "theory": "قناص القيعان المرتدة 🎯",
+        "score": 90,
         "entry": 0.0,
         "tp1_pct": 1.9,
         "tp2_pct": 3.5,
         "sl_pct": -1.05,
-        "status": "🟢 جاهز لامتحان الـ 10 صفقات (باينانس فقط)",
+        "status": "🟢 جاهز لامتحان v13.1 بفرامل البيتكوين",
         "updated_at": ""
     },
     "coin_reputation": {},
@@ -76,23 +78,22 @@ DEFAULT_CFG = {
     "radar_total_scanned": 780,
     "scenarios_tested": 602952,
     "daily_score": 100,
-    "market_mood": "امتحان التخرج النظيف 🏁",
-    "last_win_toast": "🏁 بدأ امتحان الـ 10 صفقات النظيف بـ 60.00 ر.س (قوانين باينانس 20 ر.س)",
-    "best_theory": "انفجار الحيتان 3x 💎",
+    "market_mood": "فرامل البيتكوين v13.1 🚦",
+    "last_win_toast": "🏁 بدأ امتحان v13.1 النظيف بـ 60.00 ر.س مع فرامل البيتكوين وفلتر ذيل الشمعة",
+    "best_theory": "قناص القيعان المرتدة 🎯",
     "crew_state": {
-        "DUSKA": {"role": "القائد الذكي v13.0", "status": "working", "stage": "🏁 وضع الامتحان", "bubble": "عملات باينانس فقط 🧠"},
-        "BRAVA": {"role": "انفجار الحيتان (20 ر.س)", "status": "working", "stage": "💎 أولوية أولى", "bubble": "البطل رقم 1 جاهز 🚀"},
-        "KEST8": {"role": "قناص القيعان المشدد", "status": "scanning", "stage": "🎯 فلتر مشدود", "bubble": "يدخل مع اتجاه 1H فقط"},
+        "DUSKA": {"role": "القائد الذكي v13.1", "status": "working", "stage": "🚦 يراقب BTC", "bubble": "فرامل السوق نشطة 🧠"},
+        "KEST8": {"role": "قناص القيعان المشدد", "status": "working", "stage": "🎯 البطل الثابت", "bubble": "يدخل بالأخضر والأصفر"},
+        "BRAVA": {"role": "انفجار الحيتان (20 ر.س)", "status": "scanning", "stage": "🟢 بالأخضر فقط", "bubble": "ممنوع وقت الهبوط 💎"},
         "ORVEN": {"role": "فزعة الطوارئ (20 ر.س)", "status": "scanning", "stage": "⏳ ينتظر 93%+", "bubble": "للفرص الخارقة فقط 🔥"},
-        "MIRAX": {"role": "درع باينانس + قفل السلة", "status": "working", "stage": "🛡️ قفل +0.70 ر.س", "bubble": "حماية الـ 60 ر.س 🛡️"},
+        "MIRAX": {"role": "درع الصبر + قفل السلة", "status": "working", "stage": "🛡️ قفل 60 دقيقة", "bubble": "حماية الـ 60 ر.س 🛡️"},
     },
 }
 
 GOAL_MILESTONES = [
-    (62.0, "exam_pass", "🔥 ممتاز! البوت تجاوز 62.00 ر.س في الامتحان النظيف!"),
+    (61.5, "exam_pass", "🔥 ممتاز! البوت تجاوز 61.50 ر.س في امتحان v13.1 الصادق!"),
     (65.0, "1.08x", "🚀 قمة جديدة! محفظتك تخطت 65 ر.س!"),
     (70.0, "1.16x", "💎 اكتملت أول 10 ر.س ربح صافي!"),
-    (120.0, "2x", "👑 تدبيلة كاملة (2x)! المحفظة وصلت 120 ر.س!"),
 ]
 
 def now():
@@ -135,7 +136,7 @@ def send_vip_alert(title, message, priority="high"):
         requests.post(
             f"https://ntfy.sh/{topic}",
             data=message.encode("utf-8"),
-            headers={"Title": title.encode("utf-8"), "Priority": priority, "Tags": "checkered_flag,dart"},
+            headers={"Title": title.encode("utf-8"), "Priority": priority, "Tags": "checkered_flag,shield"},
             timeout=4,
         )
     except Exception:
@@ -170,6 +171,9 @@ def get_ai_config():
     cfg.setdefault("capital_override", 60.0)
     cfg.setdefault("prep_withdraw_mode", False)
     cfg.setdefault("paused", False)
+    cfg.setdefault("btc_regime", "YELLOW")
+    cfg.setdefault("btc_regime_label", "🟡 جاري فحص اتجاه البيتكوين...")
+    cfg.setdefault("btc_24h_chg", 0.0)
     cfg.setdefault("highest_wallet", 60.00)
     cfg.setdefault("ratchet_floor", 59.20)
     cfg.setdefault("vip_signal", DEFAULT_CFG["vip_signal"])
@@ -199,7 +203,7 @@ def save_ai_config(cfg):
         pass
 
 def reset_exam_clean():
-    """تصفير نظيف لبدء امتحان الـ 10 صفقات بـ 60.00 ر.س مع أرشفة الـ 101 صفقة القديمة."""
+    """تصفير نظيف لبدء امتحان v13.1 بـ 60.00 ر.س مع أرشفة الصفقات القديمة."""
     global _dirty
     run("UPDATE trades SET is_historical=1 WHERE is_historical=0")
     run("DELETE FROM thoughts")
@@ -213,11 +217,12 @@ def reset_exam_clean():
     cfg["withdraw_history"] = []
     cfg["alerted_milestones"] = []
     cfg["banned"] = {}
+    cfg["coin_reputation"] = {}
     cfg["stoploss_guard_until"] = ""
     cfg["observer_mode"] = False
     save_ai_config(cfg)
-    run("INSERT OR REPLACE INTO kv_settings (key, val) VALUES ('exam_v13_reset_done', '1')")
-    log_thought("امتحان v13.0 🏁", "تم تصفير المحفظة نظيفاً إلى 60.00 ر.س (0/10 صفقات) | عملات باينانس فقط بحجم 20 ر.س للصفقة!", "success")
+    run("INSERT OR REPLACE INTO kv_settings (key, val) VALUES ('exam_v13_1_reset_done', '1')")
+    log_thought("امتحان v13.1 🚦", "تصفير نظيف إلى 60.00 ر.س (0/10) | فرامل البيتكوين + فلتر ذيل الشمعة + درع 60 دقيقة مفعّلة!", "success")
     _dirty = True
     _instant_backup_async()
     return True
@@ -226,7 +231,7 @@ def toggle_bot_pause(paused: bool):
     cfg = get_ai_config()
     cfg["paused"] = bool(paused)
     save_ai_config(cfg)
-    msg = "⏸️ تم إيقاف فتح الصفقات الجديدة مؤقتاً بأمرك" if paused else "▶️ تم استئناف امتحان الـ 10 صفقات النظيف"
+    msg = "⏸️ تم إيقاف فتح الصفقات الجديدة مؤقتاً بأمرك" if paused else "▶️ تم استئناف امتحان v13.1 النظيف"
     log_thought("القائد DUSKA 🧠", msg, "warn" if paused else "success")
     return cfg["paused"]
 
@@ -246,7 +251,7 @@ def update_vip_signal(symbol, name, theory, score, entry_price, tp1=1.9, tp2=3.5
         "updated_at": now().strftime("%H:%M")
     }
     save_ai_config(cfg)
-    if score >= 93 and symbol != old_sym:
+    if score >= 92 and symbol != old_sym:
         send_vip_alert(
             f"🎯 توصية باينانس لصالح ({symbol})",
             f"العملة: {name} | النظرية: {theory} | الضمان: {score}% | الدخول: {entry_price:.4f}$"
@@ -361,7 +366,7 @@ def backup_db_to_github(force=False):
             content = base64.b64encode(f.read()).decode()
         url, h = _gh()
         r = requests.get(url, headers=h, timeout=10)
-        data = {"message": "Auto-save trades DB v13.0 Exam", "content": content}
+        data = {"message": "Auto-save trades DB v13.1 Exam", "content": content}
         if r.status_code == 200:
             data["sha"] = r.json().get("sha")
         res = requests.put(url, headers=h, json=data, timeout=20)
@@ -383,7 +388,7 @@ def init_db():
         run("CREATE TABLE IF NOT EXISTS kv_settings (key TEXT PRIMARY KEY, val TEXT)")
         run('''CREATE TABLE IF NOT EXISTS trades (
             id INTEGER PRIMARY KEY AUTOINCREMENT, symbol TEXT, asset_type TEXT,
-            pocket TEXT DEFAULT 'reserve', theory TEXT DEFAULT 'انفجار الحيتان 3x 💎', score INTEGER DEFAULT 90,
+            pocket TEXT DEFAULT 'scalp', theory TEXT DEFAULT 'قناص القيعان المرتدة 🎯', score INTEGER DEFAULT 88,
             entry_price REAL, exit_price REAL, peak_price REAL DEFAULT 0.0,
             tp_pct REAL DEFAULT 1.85, sl_pct REAL DEFAULT -1.05,
             qty REAL DEFAULT 1.0, invested_sar REAL DEFAULT 20.0, dca_used INTEGER DEFAULT 0,
@@ -392,8 +397,8 @@ def init_db():
 
         existing_cols = [r["name"] for r in run("PRAGMA table_info(trades)")]
         cols_to_add = {
-            "pocket": "TEXT DEFAULT 'reserve'", "theory": "TEXT DEFAULT 'انفجار الحيتان 3x 💎'",
-            "score": "INTEGER DEFAULT 90", "peak_price": "REAL DEFAULT 0.0",
+            "pocket": "TEXT DEFAULT 'scalp'", "theory": "TEXT DEFAULT 'قناص القيعان المرتدة 🎯'",
+            "score": "INTEGER DEFAULT 88", "peak_price": "REAL DEFAULT 0.0",
             "tp_pct": "REAL DEFAULT 1.85", "sl_pct": "REAL DEFAULT -1.05",
             "qty": "REAL DEFAULT 1.0", "invested_sar": "REAL DEFAULT 20.0",
             "dca_used": "INTEGER DEFAULT 0", "pnl_sar": "REAL DEFAULT 0.0",
@@ -414,8 +419,8 @@ def init_db():
         run('''CREATE TABLE IF NOT EXISTS chat_logs (
             id INTEGER PRIMARY KEY AUTOINCREMENT, time TEXT, sender TEXT, message TEXT)''')
 
-        # تصفير نظيف تلقائي لمرة واحدة فقط عند تشغيل نسخة الامتحان v13.0
-        chk = run("SELECT val FROM kv_settings WHERE key='exam_v13_reset_done'")
+        # تصفير نظيف تلقائي لمرة واحدة عند ترقية v13.1
+        chk = run("SELECT val FROM kv_settings WHERE key='exam_v13_1_reset_done'")
         if not chk or chk[0].get("val") != "1":
             reset_exam_clean()
     except Exception:
@@ -437,7 +442,7 @@ def update_coin_reputation(symbol, won: bool):
     rep = cfg.get("coin_reputation", {})
     cur_score = int(rep.get(symbol, 0))
     if won:
-        rep[symbol] = min(6, cur_score + 2)
+        rep[symbol] = min(4, cur_score + 1)
     else:
         rep[symbol] = max(-5, cur_score - 2)
         if rep[symbol] <= -2:
@@ -482,15 +487,13 @@ def get_favorites_grouped():
         "all": rows,
     }
 
-def calc_pnl(entry, exit_, invested, pocket="reserve"):
+def calc_pnl(entry, exit_, invested, pocket="scalp"):
+    """حساب صادق 100% بدون سقف يخفي الخسارة الحقيقية."""
     if not entry or entry <= 0:
         return 0.0
     chg_ratio = (exit_ - entry) / entry
     fee = invested * (FEE_PCT / 100.0) * 2
-    raw_pnl = (invested * chg_ratio) - fee
-    if chg_ratio < 0:
-        return round(max(MAX_LOSS_SAR, raw_pnl), 2)
-    return round(raw_pnl, 2)
+    return round((invested * chg_ratio) - fee, 2)
 
 def execute_withdrawal(amount=None, mode="يدوي 💸"):
     global _dirty
@@ -536,13 +539,13 @@ def _check_milestones_and_exam(wallet_balance, closed_cnt):
         cfg["ratchet_floor"] = round(wallet_balance - 0.80, 2)
         changed = True
 
-    if closed_cnt >= EXAM_TARGET and "exam_10_done" not in alerted:
-        alerted.add("exam_10_done")
+    if closed_cnt >= EXAM_TARGET and "exam_v13_1_done" not in alerted:
+        alerted.add("exam_v13_1_done")
         cfg["paused"] = True
-        msg = f"🏁 اكتمل امتحان الـ 10 صفقات النظيف! الرصيد النهائي: {wallet_balance:.2f} ر.س (صافي {wallet_balance - START_CAPITAL:+.2f} ر.س)"
+        msg = f"🏁 اكتمل امتحان v13.1 (10/10)! الرصيد النهائي: {wallet_balance:.2f} ر.س (صافي {wallet_balance - START_CAPITAL:+.2f} ر.س)"
         cfg["last_win_toast"] = msg
         log_thought("تقرير الامتحان 🏁", msg, "success")
-        send_vip_alert("🏁 انتهى امتحان الـ 10 صفقات!", msg)
+        send_vip_alert("🏁 انتهى امتحان v13.1 (فرامل البيتكوين)!", msg)
         changed = True
 
     for target_sar, tag, msg in GOAL_MILESTONES:
@@ -557,13 +560,13 @@ def _check_milestones_and_exam(wallet_balance, closed_cnt):
 
 def log_trade(symbol, asset_type, price, reason, is_historical=0, entry_time=None,
               exit_time=None, exit_price=None, status="OPEN", pnl_sar=0.0,
-              lesson="", invest_amount=TRADE_SIZE_SAR, pocket="reserve", score=90,
-              tp_pct=None, sl_pct=None, theory="انفجار الحيتان 3x 💎"):
+              lesson="", invest_amount=TRADE_SIZE_SAR, pocket="scalp", score=88,
+              tp_pct=None, sl_pct=None, theory="قناص القيعان المرتدة 🎯"):
     global _dirty
     cfg = get_ai_config()
     p = float(price) if price else 1.0
     tp = float(tp_pct if tp_pct is not None else cfg["tp_pct"])
-    sl = max(-1.20, float(sl_pct if sl_pct is not None else cfg["sl_pct"]))
+    sl = max(-1.15, float(sl_pct if sl_pct is not None else cfg["sl_pct"]))
     invest_usd = invest_amount / 3.75
     qty = round(invest_usd / p, 5) if p > 0 else 1.0
 
@@ -578,10 +581,10 @@ def log_trade(symbol, asset_type, price, reason, is_historical=0, entry_time=Non
         _dirty = True
         update_favorite(symbol, picked=True)
         bot_map = {"reserve": "BRAVA", "scalp": "KEST8", "swing": "ORVEN"}
-        b_name = bot_map.get(pocket, "BRAVA")
+        b_name = bot_map.get(pocket, "KEST8")
         update_crew("DUSKA", "working", f"سلّم {symbol} إلى {b_name}", stage=f"🧠 سلّم {b_name}")
         update_crew(b_name, "working", f"قنص {symbol} ({invest_amount:.0f} ر.س)", stage="⚙️ يدير الصفقة")
-        log_thought(b_name, f"[امتحان باينانس 🏁] قنص {symbol} بـ {invest_amount:.0f} ر.س عبر ({theory}) ضمان {score}%", "success")
+        log_thought(b_name, f"[امتحان v13.1] قنص {symbol} بـ {invest_amount:.0f} ر.س عبر ({theory}) ضمان {score}%", "success")
         update_vip_signal(symbol, asset_type, theory, score, p, tp1=round(tp, 1), tp2=round(tp*1.6, 1), sl=sl, status="🟢 البوت دخلها الآن (20 ر.س)!")
         _instant_backup_async()
 
@@ -623,7 +626,7 @@ def update_open_trades(prices):
         entry = float(t["entry_price"] or 1.0)
         cur = prices.get(t["symbol"])
         inv = float(t.get("invested_sar") or TRADE_SIZE_SAR)
-        pk = t.get("pocket") or "reserve"
+        pk = t.get("pocket") or "scalp"
         if cur is not None:
             valid_prices_cnt += 1
             basket_pnl += calc_pnl(entry, cur, inv, pocket=pk)
@@ -635,7 +638,7 @@ def update_open_trades(prices):
             entry = float(t["entry_price"] or 1.0)
             cur = prices.get(t["symbol"], entry)
             inv = float(t.get("invested_sar") or TRADE_SIZE_SAR)
-            pk = t.get("pocket") or "reserve"
+            pk = t.get("pocket") or "scalp"
             pnl = calc_pnl(entry, cur, inv, pocket=pk)
             st = "WON" if pnl >= 0 else "LOST"
             lesson = f"🧺 قفل ربح السلة الجماعي (+{basket_pnl:.2f} ر.س للسلة كاملة)"
@@ -669,20 +672,18 @@ def update_open_trades(prices):
         peak = max(float(t.get("peak_price") or entry), cur)
         inv = float(t.get("invested_sar") or TRADE_SIZE_SAR)
         dca_used = int(t.get("dca_used") or 0)
-        pk = t.get("pocket") or "reserve"
+        pk = t.get("pocket") or "scalp"
 
         pct = ((cur - entry) / entry) * 100.0 if entry else 0.0
         peak_pct = ((peak - entry) / entry) * 100.0 if entry else 0.0
         pnl = calc_pnl(entry, cur, inv, pocket=pk)
 
         tp_target = min(2.60, max(1.45, float(t.get("tp_pct") or cfg["tp_pct"])))
-        sl_target = max(-1.20, float(t.get("sl_pct") or cfg["sl_pct"]))
+        sl_target = max(-1.15, float(t.get("sl_pct") or cfg["sl_pct"]))
 
-        # لا نقبل إغلاقاً مبكراً على هللات تافهة؛ نخفف الهدف بلطف فقط بعد 3.5 ساعة
         if age_h >= 3.5:
             tp_target = min(tp_target, 1.10)
 
-        # المصعد التصاعدي يبدأ فقط بعد +1.00% لضمان ربح حقيقي يستاهل
         locked_floor_pct = None
         if peak_pct >= 2.20:
             locked_floor_pct = peak_pct - 0.35
@@ -694,7 +695,7 @@ def update_open_trades(prices):
         if locked_floor_pct is not None and dca_used == 0:
             dca_used = 2
             run("UPDATE trades SET dca_used=2 WHERE id=?", (t["id"],))
-            log_thought("BRAVA 🔒", f"[المصعد التصاعدي] تأمين ربح {t['symbol']} فوق +{locked_floor_pct:.2f}%!", "success")
+            log_thought("MIRAX 🔒", f"[المصعد التصاعدي] تأمين ربح {t['symbol']} فوق +{locked_floor_pct:.2f}%!", "success")
 
         if prep_withdraw and pnl >= 0.12:
             st, lesson = "WON", f"🛬 تجهيز السحب الآمن: تسييل بربح +{pnl:.2f} ر.س"
@@ -706,17 +707,14 @@ def update_open_trades(prices):
             st, lesson = "WON", f"💎 هدف الموجة (+{pct:.2f}% خلال {age_h:.1f}س) بصافي +{pnl:.2f} ر.س!"
         elif pct <= sl_target:
             st = "LOST"
-            pnl = max(MAX_LOSS_SAR, pnl)
             lesson = f"درع الحماية 🛡️: إيقاف الخسارة عند ({pct:.2f}% | {pnl:.2f} ر.س)"
         elif age_h >= float(cfg.get("max_hold_h", 5.0)):
             st = "WON" if pnl >= 0.0 else "LOST"
-            if st == "LOST":
-                pnl = max(MAX_LOSS_SAR, pnl)
             lesson = f"حارس الدوران ⚡: تحرير الـ 20 ر.س بعد {age_h:.1f} ساعة ({pnl:+.2f} ر.س)"
         else:
             wave_badge = f" | 🔒 مؤمّن +{locked_floor_pct:.2f}%" if locked_floor_pct else f" | 🧺 سلة ({basket_pnl:+.2f} ر.س)"
             run("UPDATE trades SET peak_price=?, pnl_sar=?, lesson=? WHERE id=?",
-                (round(peak, 4), pnl, f"الصافي (بعد عمولة BNB): {pnl:+.2f} ر.س ({pct:+.2f}%){wave_badge}", t["id"]))
+                (round(peak, 4), pnl, f"الصافي الحقيقي (بعد BNB): {pnl:+.2f} ر.س ({pct:+.2f}%){wave_badge}", t["id"]))
             continue
 
         run("UPDATE trades SET exit_price=?, peak_price=?, exit_time=?, status=?, pnl_sar=?, lesson=? WHERE id=?",
@@ -782,12 +780,12 @@ def _stats(closed, base_cap=START_CAPITAL):
         curve.append(round(cum, 2))
         peak = max(peak, cum)
         dd = max(dd, peak - cum)
-        th = t.get("theory") or "انفجار الحيتان 3x 💎"
+        th = t.get("theory") or "قناص القيعان المرتدة 🎯"
         theories.setdefault(th, {"w": 0, "l": 0, "pnl": 0.0})
         theories[th]["w" if val > 0 else "l"] += 1
         theories[th]["pnl"] = round(theories[th]["pnl"] + val, 2)
 
-    best_th = "انفجار الحيتان 3x 💎"
+    best_th = "قناص القيعان المرتدة 🎯"
     if theories:
         top_t = max(theories.items(), key=lambda x: (x[1]["pnl"], x[1]["w"]))
         best_th = f"{top_t[0]} ({top_t[1]['pnl']:+.2f} ر.س)"
@@ -811,31 +809,32 @@ def _stats(closed, base_cap=START_CAPITAL):
     }
 
 def run_qa_inspector(closed, opn, cfg, wallet_now):
+    reg_lbl = cfg.get("btc_regime_label", "🟡 جاري فحص البيتكوين...")
     checks = [
         {
-            "name": "قوانين باينانس الحقيقية (20 ر.س + عملات رقمية فقط)",
-            "status": "مطابق 100% ✅",
-            "detail": "حجم الصفقة 20 ر.س (~5.33 USDT) + خصم عمولة BNB (0.075%) + إزالة الأسهم"
+            "name": "فرامل البيتكوين (إشارة مرور السوق 🚦)",
+            "status": reg_lbl,
+            "detail": "أخضر: البطلان مسموحان | أصفر: قناص القيعان فقط | أحمر (<-1.8%): كاش 100%"
         },
         {
-            "name": "البطلان فقط (انفجار الحيتان 3x + القيعان المشددة)",
-            "status": "صافي بدون شوائب 💎",
-            "detail": "تم عزل جدار الحيتان و4 نظريات سلبية قديمة + منع الدخول عكس اتجاه 1H"
+            "name": "فلتر ذيل الشمعة + اتجاه الساعة الصارم 🪤",
+            "status": "مفعّل 100% ✅",
+            "detail": "يرفض الشموع ذات الذيل العلوي الطويل والعملات الهابطة تحت متوسط الساعة"
         },
         {
-            "name": "أهداف حقيقية بدون إغلاق على هللات تافهة",
-            "status": "هدف +1.85% | قفل +0.70 ر.س 🎯",
-            "detail": "المصعد التصاعدي يبدأ من +1.00% لضمان ربح يستاهل انتظار الصفقة"
+            "name": "درع الصبر الحقيقي + حساب ربح صادق 100%",
+            "status": "قفل 60 دقيقة 🛡️",
+            "detail": "يوقف الشراء ساعة كاملة بعد خسارتين متتاليتين ويحسب الصافي بدون أي تجميل"
         },
         {
-            "name": f"عداد امتحان التخرج النظيف ({len(closed)}/{EXAM_TARGET})",
+            "name": f"عداد امتحان v13.1 ({len(closed)}/{EXAM_TARGET})",
             "status": "مكتمل 🏁" if len(closed) >= EXAM_TARGET else "جاري الامتحان ⚡",
-            "detail": "يتوقف الشراء الجديد تلقائياً عند إتمام 10 صفقات لمراجعة النتيجة قبل الإيداع"
+            "detail": "عملات باينانس فقط بحجم 20 ر.س وعمولة BNB (0.075%)"
         }
     ]
     return {
         "version": VERSION,
-        "badge": f"امتحان v13.0: {len(closed)}/{EXAM_TARGET} صفقات (20 ر.س باينانس) 🏁",
+        "badge": f"v13.1: {len(closed)}/{EXAM_TARGET} | {reg_lbl}",
         "disabled_theories": list(DEFAULT_CFG["disabled_theories"]),
         "checks": checks,
     }
@@ -852,33 +851,32 @@ def _calc_pockets(closed, opn, cfg):
     compounded_cap = max(40.0, active_cap + total_realized - (personal_vault + withdrawn_total))
     scale = compounded_cap / 60.0
 
-    # تقسيمة باينانس الحقيقية للـ 60 ر.س: 40 ر.س عادي (صفقتين × 20) + 20 ر.س فزعة وطوارئ (صفقة × 20)
     normal_tank_alloc = round(40.0 * scale, 2)
     boost_tank_alloc = round(20.0 * scale, 2)
 
-    normal_open = [t for t in opn if (t.get("pocket") or "reserve") in ("scalp", "reserve")]
-    boost_open = [t for t in opn if (t.get("pocket") or "reserve") == "swing"]
+    normal_open = [t for t in opn if (t.get("pocket") or "scalp") in ("scalp", "reserve")]
+    boost_open = [t for t in opn if (t.get("pocket") or "scalp") == "swing"]
 
     normal_inv = round(sum(float(t.get("invested_sar") or TRADE_SIZE_SAR) for t in normal_open), 2)
     boost_inv = round(sum(float(t.get("invested_sar") or TRADE_SIZE_SAR) for t in boost_open), 2)
 
     pockets = {
-        "reserve": {
-            "name": "انفجار الحيتان 3x 💎",
-            "allocated": normal_tank_alloc,
-            "invested": normal_inv,
-            "cash": round(max(0.0, normal_tank_alloc - normal_inv), 2),
-            "open_count": len(normal_open),
-            "pnl": round(sum(float(t.get("pnl_sar") or 0.0) for t in closed if (t.get("pocket") or "reserve") == "reserve"), 2),
-            "paused": False,
-        },
         "scalp": {
             "name": "قناص القيعان المشدد 🎯",
             "allocated": normal_tank_alloc,
             "invested": normal_inv,
             "cash": round(max(0.0, normal_tank_alloc - normal_inv), 2),
             "open_count": len(normal_open),
-            "pnl": round(sum(float(t.get("pnl_sar") or 0.0) for t in closed if (t.get("pocket") or "reserve") == "scalp"), 2),
+            "pnl": round(sum(float(t.get("pnl_sar") or 0.0) for t in closed if (t.get("pocket") or "scalp") == "scalp"), 2),
+            "paused": False,
+        },
+        "reserve": {
+            "name": "انفجار الحيتان 3x 💎",
+            "allocated": normal_tank_alloc,
+            "invested": normal_inv,
+            "cash": round(max(0.0, normal_tank_alloc - normal_inv), 2),
+            "open_count": len(normal_open),
+            "pnl": round(sum(float(t.get("pnl_sar") or 0.0) for t in closed if (t.get("pocket") or "scalp") == "reserve"), 2),
             "paused": False,
         },
         "swing": {
@@ -887,7 +885,7 @@ def _calc_pockets(closed, opn, cfg):
             "invested": boost_inv,
             "cash": round(max(0.0, boost_tank_alloc - boost_inv), 2),
             "open_count": len(boost_open),
-            "pnl": round(sum(float(t.get("pnl_sar") or 0.0) for t in closed if (t.get("pocket") or "reserve") == "swing"), 2),
+            "pnl": round(sum(float(t.get("pnl_sar") or 0.0) for t in closed if (t.get("pocket") or "scalp") == "swing"), 2),
             "paused": False,
         },
     }
@@ -927,19 +925,23 @@ def get_summary():
     pockets, personal_vault, withdrawn_total, milestones, next_split_rem, boost_alloc, tanks = _calc_pockets(closed, opn, cfg)
     to_600_rem = round(max(0.0, 600.0 - growth_total), 2)
 
-    vip_sym = cfg.get("vip_signal", {}).get("symbol", "BTC-USD").replace("-USD", "")
     rem_exam = max(0, EXAM_TARGET - st["n"])
-    exam_status_line = f"🏁 اكتمل الامتحان (10/10)! النتيجة: {st['won']} فوز | {st['lost']} خسارة | صافي {st['pnl']:+.2f} ر.س" if rem_exam == 0 else f"🏁 الامتحان النظيف: {st['n']}/{EXAM_TARGET} صفقات (فوز {st['won']} | خسارة {st['lost']} | صافي {st['pnl']:+.2f} ر.س)"
+    reg_lbl = cfg.get("btc_regime_label", "🟡 فحص البيتكوين...")
+    btc_24 = float(cfg.get("btc_24h_chg") or 0.0)
+    exam_status_line = f"🏁 اكتمل امتحان v13.1 (10/10)! النتيجة: {st['won']} فوز | {st['lost']} خسارة | صافي {st['pnl']:+.2f} ر.س" if rem_exam == 0 else f"🏁 الامتحان الصادق: {st['n']}/{EXAM_TARGET} (فوز {st['won']} | خسارة {st['lost']} | صافي {st['pnl']:+.2f} ر.س)"
 
     commander_brief = {
         "done": exam_status_line,
-        "watch": f"🛡️ تقسيمة باينانس: 40 ر.س عادي ({tanks['normal_cash']:.0f} متاح) + 20 ر.س فزعة 93%+ ({tanks['boost_cash']:.0f} متاح)",
-        "next": f"🎯 البطلان فقط (انفجار الحيتان + القيعان المشددة) | باقي {rem_exam} صفقات للتقييم (المرشح: {vip_sym})"
+        "watch": f"🚦 حالة فرامل البيتكوين ({btc_24:+.2f}% / 24س): {reg_lbl}",
+        "next": f"🛡️ خزان باينانس: {tanks['normal_cash']:.0f} ر.س عادي + {tanks['boost_cash']:.0f} ر.س فزعة | باقي {rem_exam} صفقات"
     }
 
     return {
         "version": VERSION, "qa": qa_report, "active_capital": active_cap,
         "exam_target": EXAM_TARGET, "exam_done": st["n"] >= EXAM_TARGET,
+        "btc_regime": cfg.get("btc_regime", "YELLOW"),
+        "btc_regime_label": reg_lbl,
+        "btc_24h_chg": btc_24,
         "paused": bool(cfg.get("paused", False)),
         "prep_withdraw_mode": bool(cfg.get("prep_withdraw_mode", False)),
         "highest_wallet": float(cfg.get("highest_wallet", 60.00)),
@@ -966,12 +968,12 @@ def get_lab():
 
 def ask_bot_chat(user_msg):
     msg = (user_msg or "").strip()
-    if not msg: return "أبشر يا صالح، امتحان v13.0 شغال!"
+    if not msg: return "أبشر يا صالح، امتحان v13.1 بفرامل البيتكوين شغال!"
     t_str = now().strftime("%H:%M")
     run("INSERT INTO chat_logs (time, sender, message) VALUES (?,?,?)", (t_str, "user", msg))
     s = get_summary()
     cb = s.get("commander_brief", {})
-    reply = f"امتحان v13.0 🏁 | الرصيد {s['wallet']:.2f} ر.س | {cb.get('done','')}"
+    reply = f"v13.1 🚦 | الرصيد {s['wallet']:.2f} ر.س | {cb.get('watch','')}"
     run("INSERT INTO chat_logs (time, sender, message) VALUES (?,?,?)", (t_str, "bot", reply))
     return reply
 
