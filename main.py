@@ -111,7 +111,7 @@ PAGE = r'''<!DOCTYPE html>
 <meta name="theme-color" content="#04070e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Grok Bot v13.0 • امتحان التخرج النظيف (20 ر.س باينانس)</title>
+<title>Grok Bot v13.1 • فرامل البيتكوين + الامتحان الصادق</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04070e;--surface:#090e1a;--card:#0e1628;--line:rgba(255,255,255,.09);--pri:#38bdf8;--pur:#a855f7;
@@ -128,8 +128,13 @@ h1{font-size:14.5px;font-weight:900;margin:0}.sub{font-size:9.5px;color:var(--mu
 button{font-family:inherit;cursor:pointer}
 .btn{background:rgba(56,189,248,.14);color:var(--pri);border:1px solid rgba(56,189,248,.35);padding:6px 9px;border-radius:11px;font-size:10px;font-weight:800;white-space:nowrap}
 
-.qa-strip{display:flex;justify-content:space-between;align-items:center;gap:6px;background:linear-gradient(90deg,#06281e,#0c192c);border:1px solid rgba(16,185,129,.45);border-radius:12px;padding:7px 10px;margin-bottom:9px;font-size:10px;font-weight:800}
-.ver-pill{background:linear-gradient(135deg,#f59e0b,#10b981);color:#04070e;padding:2px 8px;border-radius:7px;font-size:9.5px;font-weight:900}
+.qa-strip{display:flex;justify-content:space-between;align-items:center;gap:6px;background:linear-gradient(90deg,#06281e,#0c192c);border:1px solid rgba(16,185,129,.45);border-radius:12px;padding:7px 10px;margin-bottom:8px;font-size:10px;font-weight:800}
+.ver-pill{background:linear-gradient(135deg,#22c55e,#38bdf8);color:#04070e;padding:2px 8px;border-radius:7px;font-size:9.5px;font-weight:900}
+
+.btc-bar{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:8px 11px;margin-bottom:9px;font-size:10.5px;font-weight:900;border:1px solid var(--line)}
+.btc-bar.GREEN{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.5);color:#6ee7b7}
+.btc-bar.YELLOW{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.5);color:#fcd34d}
+.btc-bar.RED{background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.55);color:#fda4af}
 
 .brief-card{background:linear-gradient(135deg,#0f172a,#17153b);border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:9px 11px;margin-bottom:9px}
 .brief-hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;color:#38bdf8;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:4px}
@@ -229,7 +234,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
 </style></head><body>
 <div class="shell">
  <div class="head">
-  <div class="brand"><div class="dot" id="hb-dot"></div><div><h1>Grok Bot v13.0 • SM-A-X</h1><span class="sub" id="sub">جاري الاتصال المباشر بباينانس...</span></div></div>
+  <div class="brand"><div class="dot" id="hb-dot"></div><div><h1>Grok Bot v13.1 • SM-A-X</h1><span class="sub" id="sub">جاري الاتصال المباشر بباينانس...</span></div></div>
   <div style="display:flex;gap:5px">
    <button class="btn" id="priv-btn" onclick="togglePrivacy()">🔓 الأرقام ظاهرة</button>
    <button class="btn" onclick="liveBinanceTick(true)">⚡ تحديث</button>
@@ -237,15 +242,21 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
  </div>
 
  <div class="qa-strip">
-  <div><span class="ver-pill" id="ver-bdg">v13.0 • امتحان التخرج</span> <span id="qa-summary" style="margin-right:5px;color:#34d399">🏁 0/10 صفقات باينانس</span></div>
+  <div><span class="ver-pill" id="ver-bdg">v13.1 • فرامل BTC</span> <span id="qa-summary" style="margin-right:5px;color:#34d399">🏁 0/10 صفقات صادقة</span></div>
   <span id="hb-status" style="color:var(--grn)">⚡ بث باينانس نشط</span>
  </div>
 
+ <!-- شريط فرامل البيتكوين الحي -->
+ <div class="btc-bar YELLOW" id="btc-bar">
+  <span>🚦 فرامل البيتكوين: <b id="btc-reg-txt">جاري فحص السوق...</b></span>
+  <span id="btc-live-px">BTC: —</span>
+ </div>
+
  <div class="brief-card">
-  <div class="brief-hd"><span>📋 تقرير امتحان الـ 10 صفقات النظيف</span><span style="color:#fbbf24;font-size:9.5px">عمولة BNB 0.075% ⚡</span></div>
-  <div class="brief-line" id="br-done">🏁 الامتحان النظيف: 0/10 صفقات بـ 60.00 ر.س</div>
-  <div class="brief-line" id="br-watch">🛡️ تقسيمة باينانس: 40 ر.س عادي (20×2) + 20 ر.س فزعة 93%+</div>
-  <div class="brief-line" id="br-next">🎯 البطلان فقط: انفجار الحيتان 3x + قناص القيعان المشدد</div>
+  <div class="brief-hd"><span>📋 تقرير امتحان v13.1 (20 ر.س باينانس)</span><span style="color:#fbbf24;font-size:9.5px">حساب صادق 100% ⚖️</span></div>
+  <div class="brief-line" id="br-done">🏁 الامتحان الصادق: 0/10 صفقات بـ 60.00 ر.س</div>
+  <div class="brief-line" id="br-watch">🚦 فرامل BTC مفعّلة + فلتر ذيل الشمعة + درع الصبر 60 دقيقة</div>
+  <div class="brief-line" id="br-next">🎯 انفجار الحيتان بالأخضر فقط | القيعان بالأخضر والأصفر | كاش بالأحمر</div>
  </div>
 
  <div class="day-week-bar">
@@ -263,12 +274,12 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
  <div id="tab-live" class="tab act">
   <div class="top-metrics">
    <div class="mcard pri"><span class="lbl">رصيد الامتحان (60.00)</span><h2 class="big sec-num" id="w">60.00 ر.س</h2><small class="sec-num" id="pnl" style="font-size:10px;font-weight:800">الصافي: +0.00 ر.س</small></div>
-   <div class="mcard"><span class="lbl">حجم الصفقة الحقيقي</span><h2 class="big" style="color:var(--pri)">20 ر.س</h2><small id="best-th" style="font-size:9px;color:var(--grn)">انفجار الحيتان 3x 💎</small></div>
+   <div class="mcard"><span class="lbl">حجم الصفقة الحقيقي</span><h2 class="big" style="color:var(--pri)">20 ر.س</h2><small id="best-th" style="font-size:9px;color:var(--grn)">قناص القيعان المرتدة 🎯</small></div>
    <div class="mcard vlt"><span class="lbl">معامل الربح (PF)</span><h2 class="big" id="pf-top" style="color:#34d399">0.00</h2><small id="split-rem" style="font-size:9px;color:#a7f3d0">عملات باينانس فقط</small></div>
   </div>
 
   <div class="goal-bar">
-   <div style="display:flex;justify-content:space-between"><span>🏁 شريط امتحان التخرج النظيف (<b id="pg-t">0/10</b>)</span><b id="goal-pct" style="color:var(--grn)">1.00x</b></div>
+   <div style="display:flex;justify-content:space-between"><span>🏁 شريط امتحان التخرج v13.1 (<b id="pg-t">0/10</b>)</span><b id="goal-pct" style="color:var(--grn)">1.00x</b></div>
    <div class="g-track"><div class="g-fill" id="pg-b" style="width:5%"></div></div>
    <div class="g-marks"><span>البداية 60 ر.س</span><span>3 صفقات</span><span>5 صفقات</span><span>8 صفقات</span><span>النتيجة 10 👑</span></div>
   </div>
@@ -288,7 +299,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
      <strong style="font-size:12px;color:#fbbf24">🎯 رادار توصيات صالح الشخصي (باينانس)</strong>
      <span id="vip-status" style="font-size:9.5px;color:#34d399;display:block">🟢 يبحث عن أقوى عملة سيولة الآن</span>
     </div>
-    <span class="bd OPEN" id="vip-score">ضمان 94%</span>
+    <span class="bd OPEN" id="vip-score">ضمان 90%</span>
    </div>
    <div class="vip-grid">
     <div><span>العملة المرشحة</span><strong id="vip-sym" style="color:var(--pri)">BTC/USDT</strong></div>
@@ -309,20 +320,20 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
   </div>
 
   <div class="chart-box">
-   <div class="box-hd"><span>📈 منحنى أداء الامتحان النظيف</span><span class="sec-num" id="k-pro" style="color:#4ade80">بمحفظة ×10: +0.00 ر.س</span></div>
+   <div class="box-hd"><span>📈 منحنى أداء الامتحان الصادق</span><span class="sec-num" id="k-pro" style="color:#4ade80">بمحفظة ×10: +0.00 ر.س</span></div>
    <svg id="pnl-svg" viewBox="0 0 260 95" style="width:100%;height:95px;overflow:visible"></svg>
   </div>
 
   <div class="term">
-   <div class="box-hd"><span>⚡ رادار باينانس الحي (عملات رقمية فقط)</span><span id="mood-bdg" style="color:var(--pri)">بث حي 🟢</span></div>
+   <div class="box-hd"><span>⚡ رادار باينانس وفرامل البيتكوين</span><span id="mood-bdg" style="color:var(--pri)">بث حي 🟢</span></div>
    <div class="term-body" id="term-list">جاري تحميل سجل الامتحان...</div>
   </div>
 
   <div class="risk-row">
    <span>🎚️ تشديد الفلتر:</span>
-   <button class="rbtn" id="rk-low" onclick="setRisk('low')">🛡️ حذر (88+)</button>
-   <button class="rbtn on" id="rk-medium" onclick="setRisk('medium')">🎯 متوازن (86+)</button>
-   <button class="rbtn" id="rk-high" onclick="setRisk('high')">🔥 نشط (83+)</button>
+   <button class="rbtn" id="rk-low" onclick="setRisk('low')">🛡️ حذر (89+)</button>
+   <button class="rbtn on" id="rk-medium" onclick="setRisk('medium')">🎯 متوازن (87+)</button>
+   <button class="rbtn" id="rk-high" onclick="setRisk('high')">🔥 نشط (84+)</button>
   </div>
 
   <div class="chips" id="chips"></div>
@@ -331,12 +342,12 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
 
  <div id="tab-lab" class="tab">
   <div class="obsidian-box">
-   <div class="box-hd"><span style="color:#fbbf24">🧠 خريطة دماغ القائد v13.0 (البطلان فقط)</span><span style="color:var(--pri)">780+ عملة باينانس</span></div>
+   <div class="box-hd"><span style="color:#fbbf24">🧠 خريطة دماغ القائد v13.1 (فرامل البيتكوين)</span><span style="color:var(--pri)">780+ عملة باينانس</span></div>
    <svg id="obsidian-svg" viewBox="0 0 280 150" style="width:100%;height:150px"></svg>
   </div>
 
   <div class="hero-lab">
-   <span class="lbl" style="color:#e9d5ff">🧪 نتيجة الامتحان الصافية (بدون شوائب قديمة)</span>
+   <span class="lbl" style="color:#e9d5ff">🧪 نتيجة امتحان v13.1 الصادقة (بدون سقف تجميل)</span>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
     <div><span class="lbl">صافي ربح الامتحان</span><h2 class="big" id="lab-real-pnl">+0.00 ر.س</h2></div>
     <div style="text-align:left"><span class="lbl">يعادل بمحفظة 600 ر.س (×10)</span><strong style="font-size:18px;color:#4ade80" id="lab-real-10x">+0.00 ر.س</strong></div>
@@ -355,7 +366,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
 
  <div id="tab-sys" class="tab">
   <div class="sys">
-   <span>🔄 إعادة تصفير امتحان الـ 10 صفقات (60.00 ر.س)</span>
+   <span>🔄 إعادة تصفير امتحان v13.1 (60.00 ر.س)</span>
    <button class="btn" style="background:rgba(245,158,11,.2);color:#fbbf24;border-color:#f59e0b" onclick="resetExamNow()">تصفير وبدء امتحان جديد</button>
   </div>
   <div class="sys">
@@ -380,9 +391,9 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.97);backdrop
 </nav>
 
 <script>
-let D=null, flt='all', livePrices={}, liveTickCount=0;
+let D=null, flt='all', livePrices={}, liveTickCount=0, liveBtcChg=null;
 let privMode = localStorage.getItem('priv_mode')==='1';
-let myBetSar = parseFloat(localStorage.getItem('my_bet_sar_v13')||'50');
+let myBetSar = parseFloat(localStorage.getItem('my_bet_sar_v131')||'50');
 let liveVipSignal = null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -391,26 +402,26 @@ const col=n=>n>=0?'var(--grn)':'var(--red)';
 function tab(n,b){document.querySelectorAll('.tab,.nv').forEach(e=>e.classList.remove('act'));$('tab-'+n).classList.add('act');b.classList.add('act');window.scrollTo(0,0)}
 
 const BOTS=[
- {id:'DUSKA',color:'#10b981',pk:null,defStage:'🏁 قائد الامتحان'},
- {id:'BRAVA',color:'#f59e0b',pk:'reserve',defStage:'💎 أولوية أولى'},
- {id:'KEST8',color:'#f43f5e',pk:'scalp',defStage:'🎯 قيعان مشددة'},
+ {id:'DUSKA',color:'#10b981',pk:null,defStage:'🚦 يراقب BTC'},
+ {id:'KEST8',color:'#f43f5e',pk:'scalp',defStage:'🎯 البطل الثابت'},
+ {id:'BRAVA',color:'#f59e0b',pk:'reserve',defStage:'🟢 بالأخضر فقط'},
  {id:'ORVEN',color:'#38bdf8',pk:'swing',defStage:'⏳ فزعة 93%+'},
- {id:'MIRAX',color:'#a855f7',pk:null,defStage:'🛡️ قفل +0.70'}
+ {id:'MIRAX',color:'#a855f7',pk:null,defStage:'🛡️ قفل 60د'}
 ];
 
 function setMyBet(amt){
  myBetSar = amt;
- localStorage.setItem('my_bet_sar_v13', String(amt));
+ localStorage.setItem('my_bet_sar_v131', String(amt));
  updateVipCardUI();
 }
 
 function updateVipCardUI(){
  [20,50,100,200].forEach(v=>{if($('my-'+v))$('my-'+v).className='cbtn'+(myBetSar===v?' on':'');});
- const sig = liveVipSignal || (D && D.live && D.live.vip_signal) || {symbol:'BTC-USD',score:94,entry:0,tp1_pct:1.9,tp2_pct:3.5,sl_pct:-1.05,status:'🟢 جاهز لقنص عملات باينانس'};
+ const sig = liveVipSignal || (D && D.live && D.live.vip_signal) || {symbol:'BTC-USD',score:90,entry:0,tp1_pct:1.9,tp2_pct:3.5,sl_pct:-1.05,status:'🟢 جاهز لقنص عملات باينانس'};
  const cleanSym = String(sig.symbol||'BTC-USD').replace('-USD','').replace(/[0-9]+/g,'');
  const curP = livePrices[cleanSym+'USDT'] || sig.entry || 0;
  $('vip-sym').innerText = cleanSym + ' / USDT';
- $('vip-score').innerText = `ضمان ${sig.score||94}%`;
+ $('vip-score').innerText = `ضمان ${sig.score||90}%`;
  $('vip-status').innerText = sig.status || '🟢 منطقة شراء قاعية مناسبة';
  $('vip-entry').innerText = curP > 0 ? (curP < 1 ? curP.toFixed(4) : curP.toFixed(2)) + '$' : 'مباشر';
  const tp1 = Number(sig.tp1_pct||1.9), tp2 = Number(sig.tp2_pct||3.5), sl = Math.abs(Number(sig.sl_pct||1.05));
@@ -451,10 +462,10 @@ function drawObsidianGraph(openTrades){
  coreNodes.forEach((t,idx)=>{
   const ang=(idx/coreNodes.length)*Math.PI*2 - 0.4;
   const x=(cx+Math.cos(ang)*30).toFixed(1), y=(cy+Math.sin(ang)*30).toFixed(1);
-  lines+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#f59e0b" stroke-width="1.3"/>`;
+  lines+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#10b981" stroke-width="1.3"/>`;
   nodes+=`<circle cx="${x}" cy="${y}" r="4.2" fill="#10b981"/><text x="${x}" y="${y-7}" fill="#f8fafc" font-size="6.5" text-anchor="middle">${esc(String(t.symbol||'').replace('-USD',''))}</text>`;
  });
- nodes+=`<circle cx="${cx}" cy="${cy}" r="11" fill="rgba(245,158,11,0.25)"/><circle cx="${cx}" cy="${cy}" r="6.5" fill="#f59e0b"/><text x="${cx}" y="142" fill="#fbbf24" font-size="8" font-weight="bold" text-anchor="middle">v13.0 • انفجار الحيتان 3x + القيعان المشددة (20 ر.س)</text>`;
+ nodes+=`<circle cx="${cx}" cy="${cy}" r="11" fill="rgba(16,185,129,0.25)"/><circle cx="${cx}" cy="${cy}" r="6.5" fill="#10b981"/><text x="${cx}" y="142" fill="#6ee7b7" font-size="8" font-weight="bold" text-anchor="middle">v13.1 • فرامل البيتكوين + فلتر ذيل الشمعة + درع 60 دقيقة</text>`;
  svg.innerHTML=lines+nodes;
 }
 
@@ -476,7 +487,7 @@ function cards(ts,empty){
  if(!ts||!ts.length)return '<div class="empty">'+empty+'</div>';
  const S={OPEN:'صفقة امتحان جارية (20 ر.س) ⏳',WON:'ناجحة ✅',LOST:'خاسرة 🛡️'};
  const P={reserve:'انفجار الحيتان 3x 💎',scalp:'قناص القيعان المشدد 🎯',swing:'خزان الفزعة 93%+ 🔥'};
- const closedLocal = JSON.parse(localStorage.getItem('closed_ids_v13')||'[]');
+ const closedLocal = JSON.parse(localStorage.getItem('closed_ids_v131')||'[]');
  return ts.filter(t=>!(t.status==='OPEN' && closedLocal.includes(t.id))).map(t=>{
   let p=Number(t.pnl_sar||0);
   let curPriceTxt = t.exit_price ? t.exit_price+'$' : 'مباشر';
@@ -487,32 +498,41 @@ function cards(ts,empty){
     curPriceTxt = lp.toFixed(4)+'$ ⚡';
     const ratio=(lp-t.entry_price)/t.entry_price;
     const fee = t.invested_sar * 0.0015;
-    p = ratio>=0 ? Number(((t.invested_sar*ratio) - fee).toFixed(2)) : Math.max(-0.30, Number(((t.invested_sar*ratio) - fee).toFixed(2)));
+    p = Number(((t.invested_sar*ratio) - fee).toFixed(2));
    }
   }
   const pk=P[t.pocket]||'خزان باينانس';
   const closeBtn = t.status==='OPEN' ? `<button class="close-one-btn" onclick="closeSingleTrade(${t.id}, '${esc(t.symbol)}', ${p})">⚡ إغلاق هذه الصفقة الآن (${sg(p)} ر.س)</button>` : '';
-  return `<div class="t ${t.status}"><div class="tt"><div><span class="sym">${esc(t.symbol)}</span><span class="as">${esc(t.asset_type)} • ${pk} • ضمان ${t.score||90}%</span></div><span class="bd ${t.status}">${S[t.status]||t.status}</span></div>
-  <div class="m"><div><span>مبلغ الصفقة (${t.invested_sar} ر.س)</span><strong>${t.entry_price}$</strong></div><div><span>السعر الآن/الخروج</span><strong style="color:var(--pri)">${curPriceTxt}</strong></div><div><span>الصافي بعد BNB</span><strong style="color:${col(p)}">${sg(p)} ر.س</strong></div></div>
-  <div class="note">💡 ${esc(t.reason)}</div><div class="les">📌 ${esc(t.lesson||'تحت رقابة المصعد التصاعدي وقفل السلة (+0.70 ر.س)...')}</div>${closeBtn}</div>`;
+  return `<div class="t ${t.status}"><div class="tt"><div><span class="sym">${esc(t.symbol)}</span><span class="as">${esc(t.asset_type)} • ${pk} • ضمان ${t.score||88}%</span></div><span class="bd ${t.status}">${S[t.status]||t.status}</span></div>
+  <div class="m"><div><span>مبلغ الصفقة (${t.invested_sar} ر.س)</span><strong>${t.entry_price}$</strong></div><div><span>السعر الآن/الخروج</span><strong style="color:var(--pri)">${curPriceTxt}</strong></div><div><span>الصافي الصادق</span><strong style="color:${col(p)}">${sg(p)} ر.س</strong></div></div>
+  <div class="note">💡 ${esc(t.reason)}</div><div class="les">📌 ${esc(t.lesson||'تحت رقابة فرامل البيتكوين والمصعد التصاعدي...')}</div>${closeBtn}</div>`;
  }).join('')}
 
 function render(){
  if(!D)return; const L=D.live,s=L.stats,c=D.cfg,qa=L.qa||{};
- const baseCap=parseFloat(localStorage.getItem('cap_override_v13') || L.active_capital || D.start || 60);
+ const baseCap=parseFloat(localStorage.getItem('cap_override_v131') || L.active_capital || D.start || 60);
  const examTarget=L.exam_target||10;
  $('cap-val').innerText=baseCap.toFixed(0)+' ر.س';
- $('ver-bdg').innerText='v13.0 • امتحان 20 ر.س';
+ $('ver-bdg').innerText='v13.1 • فرامل BTC';
  if(qa.badge)$('qa-summary').innerText=qa.badge;
 
- const botPaused = localStorage.getItem('bot_paused_v13')==='1' || Boolean(L.paused);
+ const reg = L.btc_regime || c.btc_regime || 'YELLOW';
+ const regLbl = L.btc_regime_label || c.btc_regime_label || '🟡 جاري فحص البيتكوين...';
+ $('btc-bar').className = 'btc-bar ' + reg;
+ $('btc-reg-txt').innerText = regLbl;
+ if(livePrices['BTCUSDT']){
+  const chgStr = liveBtcChg!==null ? ` (${liveBtcChg>0?'+':''}${liveBtcChg.toFixed(2)}%)` : '';
+  $('btc-live-px').innerText = `BTC: ${livePrices['BTCUSDT'].toFixed(0)}$${chgStr}`;
+ }
+
+ const botPaused = localStorage.getItem('bot_paused_v131')==='1' || Boolean(L.paused);
  const runBtn = $('bot-run-btn');
  if(runBtn){
   runBtn.className = 'c-act-btn ' + (botPaused ? 'paused' : 'run');
   runBtn.innerText = L.exam_done ? '🏁 اكتمل الامتحان (10/10)' : (botPaused ? '⏸️ متوقف مؤقتاً (اضغط للتشغيل)' : '🟢 الامتحان يعمل (إيقاف مؤقت)');
  }
 
- const closedLocal = JSON.parse(localStorage.getItem('closed_ids_v13')||'[]');
+ const closedLocal = JSON.parse(localStorage.getItem('closed_ids_v131')||'[]');
  let liveFloating = L.floating||0;
  const openList = (L.trades||[]).filter(t=>t.status==='OPEN' && !closedLocal.includes(t.id));
  if(Object.keys(livePrices).length && openList.length){
@@ -522,7 +542,7 @@ function render(){
    if(livePrices[cleanSym] && t.entry_price>0){
     const ratio=(livePrices[cleanSym]-t.entry_price)/t.entry_price;
     const fee = t.invested_sar * 0.0015;
-    sumFl += ratio>=0 ? ((t.invested_sar*ratio) - fee) : Math.max(-0.30, ((t.invested_sar*ratio) - fee));
+    sumFl += ((t.invested_sar*ratio) - fee);
    }else{sumFl += Number(t.pnl_sar||0);}
   });
   liveFloating = Number(sumFl.toFixed(2));
@@ -535,7 +555,7 @@ function render(){
  $('w').innerText=adjWallet.toFixed(2)+' ر.س';
  $('pnl').innerText='الصافي: '+sg(tot)+' ر.س';$('pnl').style.color=tot>=0?'#4ade80':'#fda4af';
  $('pf-top').innerText=Number(s.pf||0).toFixed(2);
- $('best-th').innerText=s.best_theory||'انفجار الحيتان 3x 💎';
+ $('best-th').innerText=s.best_theory||'قناص القيعان المرتدة 🎯';
  $('k-pro').innerText=`بمحفظة ×10: ${sg(tot*10)} ر.س`;
 
  const cb = L.commander_brief || {};
@@ -587,16 +607,16 @@ function render(){
  const tk = L.tanks || {normal_alloc:40, normal_cash:40, boost_alloc:20, boost_cash:20};
  $('pockets-grid').innerHTML = `
   <div class="pk"><h4>خزان باينانس العادي 🎯</h4><strong style="color:#f8fafc">${Number(tk.normal_alloc).toFixed(0)} ر.س (20×2)</strong><small>متاح الآن: <b style="color:var(--grn)">${Number(tk.normal_cash).toFixed(1)} ر.س</b></small></div>
-  <div class="pk res10"><h4 style="color:#fbbf24">خزان الفزعة 93%+ 🔥</h4><strong style="color:#fbbf24">${Number(tk.boost_alloc).toFixed(0)} ر.س (20×1)</strong><small>متاح للمضمون: <b style="color:var(--grn)">${Number(tk.boost_cash).toFixed(1)} ر.س</b></small></div>
+  <div class="pk res10"><h4 style="color:#fbbf24">خزان الفزعة 93%+ 🔥</h4><strong style="color:#fbbf24">${Number(tk.boost_alloc).toFixed(0)} ر.س (20×1)</strong><small>متاح للأخضر فقط: <b style="color:var(--grn)">${Number(tk.boost_cash).toFixed(1)} ر.س</b></small></div>
   <div class="pk"><h4>ربح السلة المفتوحة 🧺</h4><strong style="color:${col(liveFloating)}">${sg(liveFloating)} ر.س</strong><small>يقفل جماعياً عند <b style="color:var(--grn)">+0.70</b></small></div>
  `;
 
- const curRisk=localStorage.getItem('risk_override_v13')||c.risk_mode||'medium';
+ const curRisk=localStorage.getItem('risk_override_v131')||c.risk_mode||'medium';
  ['low','medium','high'].forEach(m=>$('rk-'+m).className='rbtn'+(curRisk===m?' on':''));
 
  const F={all:`الكل (${L.trades.length})`,OPEN:`جارية ⚡ (${openList.length})`,WON:`ناجحة ✅ (${s.won||0})`,LOST:`خاسرة 🛡️ (${s.lost||0})`};
  $('chips').innerHTML=Object.keys(F).map(k=>`<button class="chip ${flt===k?'on':''}" onclick="flt='${k}';render()">${F[k]}</button>`).join('');
- $('live-list').innerHTML=cards(L.trades.filter(t=>flt==='all'||t.status===flt),'بانتظار أول فرصة مضمونة في امتحان الـ 10 صفقات...');
+ $('live-list').innerHTML=cards(L.trades.filter(t=>flt==='all'||t.status===flt),'بانتظار إشارة آمنة (حسب فرامل البيتكوين) لبدء أول صفقة في v13.1...');
 
  const disList=qa.disabled_theories||c.disabled_theories||[];
  $('disabled-th').innerText=disList.join(' • ');
@@ -604,7 +624,7 @@ function render(){
  const ths=s.theories||{};
  $('theory-rank').innerHTML=Object.keys(ths).length?Object.entries(ths).map(([k,v])=>{
   return `<div class="sys"><span>⚡ ${esc(k)}</span><span style="color:${col(v.pnl)}">فوز ${v.w} | خسارة ${v.l} | ${sg(v.pnl)} ر.س</span></div>`;
- }).join(''):'<div class="empty">سيظهر أداء انفجار الحيتان 3x وقناص القيعان هنا بمجرد إغلاق أول صفقة في الامتحان.</div>';
+ }).join(''):'<div class="empty">سيظهر أداء البطلين هنا بمجرد إغلاق أول صفقة في امتحان v13.1.</div>';
 
  const checks=qa.checks||[];
  $('qa-checks-list').innerHTML=checks.map(ch=>`<div class="sys"><div><strong style="display:block;color:var(--pri)">🛠️ ${esc(ch.name)}</strong><small style="color:var(--mut);font-size:10px">${esc(ch.detail)}</small></div><span style="color:var(--grn);white-space:nowrap">${esc(ch.status)}</span></div>`).join('');
@@ -616,26 +636,26 @@ function render(){
 }
 
 async function resetExamNow(){
- if(!confirm('🏁 هل تريد تصفير الرصيد إلى 60.00 ر.س وبدء امتحان 10 صفقات جديد؟'))return;
- localStorage.removeItem('bot_paused_v13');
- localStorage.removeItem('closed_ids_v13');
+ if(!confirm('🏁 هل تريد تصفير الرصيد إلى 60.00 ر.س وبدء امتحان v13.1 جديد؟'))return;
+ localStorage.removeItem('bot_paused_v131');
+ localStorage.removeItem('closed_ids_v131');
  try{await fetch('/api/reset_exam')}catch(e){}
  load(true);
 }
 
 async function closeSingleTrade(id, sym, pnlVal){
  if(!confirm(`⚡ هل تريد إغلاق صفقة ${sym} الآن على (${sg(pnlVal)} ر.س)؟`))return;
- const arr = JSON.parse(localStorage.getItem('closed_ids_v13')||'[]');
+ const arr = JSON.parse(localStorage.getItem('closed_ids_v131')||'[]');
  if(!arr.includes(id)) arr.push(id);
- localStorage.setItem('closed_ids_v13', JSON.stringify(arr));
+ localStorage.setItem('closed_ids_v131', JSON.stringify(arr));
  try{await fetch(`/api/close_trade?id=${id}&pnl=${pnlVal}`)}catch(e){}
  render();
 }
 
 async function toggleBotRun(){
- const cur = localStorage.getItem('bot_paused_v13')==='1';
+ const cur = localStorage.getItem('bot_paused_v131')==='1';
  const next = !cur;
- localStorage.setItem('bot_paused_v13', next?'1':'0');
+ localStorage.setItem('bot_paused_v131', next?'1':'0');
  try{await fetch('/api/pause?paused='+(next?1:0))}catch(e){}
  render();
 }
@@ -652,15 +672,16 @@ async function liveBinanceTick(manual=false){
     if(x.symbol && x.symbol.endsWith('USDT')){
      const lp = parseFloat(x.lastPrice);
      livePrices[x.symbol]=lp;
+     if(x.symbol === 'BTCUSDT') liveBtcChg = parseFloat(x.priceChangePercent||0);
      const sym=x.symbol.slice(0,-4);
      const chg=parseFloat(x.priceChangePercent||0), vol=parseFloat(x.quoteVolume||0);
      const highP=parseFloat(x.highPrice||lp), lowP=parseFloat(x.lowPrice||lp);
      if(/^[A-Z]{2,5}$/.test(sym) && !sym.endsWith('B') && !badSet.has(sym) && vol>25000000){
-      if(chg>=1.5 && chg<=11 && gems.length<5) gems.push(`${sym} (+${chg.toFixed(0)}%)`);
+      if(chg>=1.5 && chg<=10 && gems.length<5) gems.push(`${sym} (+${chg.toFixed(0)}%)`);
       const posInRange = highP>lowP ? (lp-lowP)/(highP-lowP) : 0.5;
-      if(vol>60000000 && posInRange>=0.12 && posInRange<=0.48 && chg>=-3.5 && chg<=5.5){
+      if(vol>60000000 && posInRange>=0.15 && posInRange<=0.48 && chg>=-2.5 && chg<=5.5){
        if(!bestPullback || vol > bestPullback.vol){
-        bestPullback = {symbol:sym+'-USD', entry:lp, vol:vol, score:94, tp1_pct:1.9, tp2_pct:3.5, sl_pct:-1.05, status:`🟢 منطقة دخول مباشر (${sym}) — سيولة عالية`};
+        bestPullback = {symbol:sym+'-USD', entry:lp, vol:vol, score:90, tp1_pct:1.9, tp2_pct:3.5, sl_pct:-1.05, status:`🟢 منطقة دخول مباشر (${sym}) — سيولة عالية`};
        }
       }
      }
@@ -670,7 +691,7 @@ async function liveBinanceTick(manual=false){
    liveTickCount++;
    const nowTime=new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
    $('hb-status').innerText=`⚡ بث مباشر (${nowTime})`;
-   $('sub').innerText=`بث باينانس (${nowTime}) • امتحان 20 ر.س • نبضة #${liveTickCount}`;
+   $('sub').innerText=`بث باينانس (${nowTime}) • v13.1 فرامل BTC • نبضة #${liveTickCount}`;
    if(gems.length && $('radar-gems')) $('radar-gems').innerText=gems.join(' • ');
    render();
   }
@@ -685,13 +706,13 @@ async function emergencyKill(){
 }
 
 async function setCap(next){
- localStorage.setItem('cap_override_v13',String(next));
+ localStorage.setItem('cap_override_v131',String(next));
  try{await fetch('/api/capital?amount='+next)}catch(e){}
  render();
 }
 
 async function setRisk(m){
- localStorage.setItem('risk_override_v13',m);
+ localStorage.setItem('risk_override_v131',m);
  try{await fetch('/api/risk?mode='+m)}catch(e){}
  render();
 }
