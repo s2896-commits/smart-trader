@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+1.9%) • البطلان مسموحان",
-  "btc_24h_chg": 1.86,
+  "btc_regime": "YELLOW",
+  "btc_regime_label": "🟡 متذبذب (+0.6%) • قناص القيعان فقط",
+  "btc_24h_chg": 0.55,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -69,14 +69,14 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+2%)",
-    "ETH (+2%)",
-    "ZEC (+7%)",
-    "SOL (+2%)",
-    "HYPE (+6%)",
+    "BTC (+1%)",
+    "ETH (+1%)",
+    "ZEC (+6%)",
+    "SOL (+1%)",
+    "HYPE (+4%)",
     "XRP (+1%)"
   ],
-  "radar_total_scanned": 789,
+  "radar_total_scanned": 790,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (19) 🛡️",
@@ -86,8 +86,8 @@
     "DUSKA": {
       "role": "القائد الذكي v13.1",
       "status": "working",
-      "stage": "🚦 BTC GREEN",
-      "bubble": "🟢 صاعد (+1.9%) • البطلان مسموحان"
+      "stage": "🚦 BTC YELLOW",
+      "bubble": "🟡 متذبذب (+0.6%) • قناص القيعان فقط"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
@@ -97,8 +97,8 @@
     },
     "BRAVA": {
       "role": "انفجار الحيتان (20 ر.س)",
-      "status": "working",
-      "stage": "💎 نشط",
+      "status": "scanning",
+      "stage": "🔒 ينتظر الأخضر",
       "bubble": "يعمل بالسوق الأخضر فقط 💎"
     },
     "ORVEN": {
