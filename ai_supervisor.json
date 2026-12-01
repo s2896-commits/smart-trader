@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "YELLOW",
-  "btc_regime_label": "🟡 متذبذب (-0.5%) • قناص القيعان فقط",
-  "btc_24h_chg": -0.46,
+  "btc_regime_label": "🟡 متذبذب (+3.9%) • قناص القيعان فقط",
+  "btc_24h_chg": 3.92,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -69,13 +69,14 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-0%)",
-    "ETH (+1%)",
-    "NEAR (+9%)",
-    "SOL (+2%)",
-    "HYPE (+5%)"
+    "BTC (+4%)",
+    "ETH (+3%)",
+    "SOL (+4%)",
+    "HYPE (+6%)",
+    "UNI (+6%)",
+    "DOGE (+2%)"
   ],
-  "radar_total_scanned": 790,
+  "radar_total_scanned": 793,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (12) 🛡️",
@@ -86,7 +87,7 @@
       "role": "القائد الذكي v13.1",
       "status": "working",
       "stage": "🚦 BTC YELLOW",
-      "bubble": "🟡 متذبذب (-0.5%) • قناص القيعان فقط"
+      "bubble": "🟡 متذبذب (+3.9%) • قناص القيعان فقط"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
