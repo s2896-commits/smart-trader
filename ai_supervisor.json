@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "RED",
-  "btc_regime_label": "🔴 هابط (-10.9%) • كاش 100%",
-  "btc_24h_chg": -10.95,
+  "btc_regime_label": "🔴 هابط (-4.4%) • كاش 100%",
+  "btc_24h_chg": -4.42,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -69,15 +69,17 @@
     "INJ-USD"
   ],
   "radar_discovered": [
+    "SOL (+0%)",
+    "XRP (+1%)",
+    "NEAR (-3%)",
     "HYPE (-3%)",
-    "HBAR (-2%)",
-    "XLM (-1%)",
-    "XAUT (+0%)"
+    "DOGE (-3%)",
+    "ENA (+5%)"
   ],
   "radar_total_scanned": 794,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "خوف بالسوق (9) 🛡️",
+  "market_mood": "خوف بالسوق (8) 🛡️",
   "last_win_toast": "🏁 بدأ امتحان v13.1 النظيف بـ 60.00 ر.س مع فرامل البيتكوين وفلتر ذيل الشمعة",
   "best_theory": "قناص القيعان المرتدة 🎯",
   "crew_state": {
@@ -85,7 +87,7 @@
       "role": "القائد الذكي v13.1",
       "status": "working",
       "stage": "🚦 BTC RED",
-      "bubble": "🔴 هابط (-10.9%) • كاش 100%"
+      "bubble": "🔴 هابط (-4.4%) • كاش 100%"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
