@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "YELLOW",
-  "btc_regime_label": "🟡 متذبذب (-1.8%) • قناص القيعان فقط",
-  "btc_24h_chg": -1.78,
+  "btc_regime": "GREEN",
+  "btc_regime_label": "🟢 صاعد (+7.5%) • البطلان مسموحان",
+  "btc_24h_chg": 7.46,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -32,16 +32,16 @@
     "Aroon Momentum"
   ],
   "vip_signal": {
-    "symbol": "BTC-USD",
-    "name": "بيتكوين (BTC)",
-    "theory": "قناص القيعان المرتدة 🎯",
-    "score": 90,
-    "entry": 0.0,
-    "tp1_pct": 1.9,
-    "tp2_pct": 3.5,
-    "sl_pct": -1.05,
-    "status": "🟢 جاهز لامتحان v13.1 بفرامل البيتكوين",
-    "updated_at": ""
+    "symbol": "ETC-USD",
+    "name": "إيثيريوم كلاسيك",
+    "theory": "انفجار الحيتان 3x 💎",
+    "score": 93,
+    "entry": 4.645,
+    "tp1_pct": 1.6,
+    "tp2_pct": 2.5,
+    "sl_pct": -0.85,
+    "status": "🟢 البوت دخلها الآن (20 ر.س)!",
+    "updated_at": "20:02"
   },
   "coin_reputation": {},
   "paused_pockets": {
@@ -69,12 +69,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-2%)",
-    "ETH (-0%)",
-    "SOL (+3%)",
-    "ZEC (-3%)",
-    "XRP (+0%)",
-    "HBAR (+8%)"
+    "BTC (+7%)",
+    "ETH (+10%)",
+    "NEAR (+11%)",
+    "XRP (+7%)",
+    "ZEC (+6%)",
+    "UNI (+9%)"
   ],
   "radar_total_scanned": 794,
   "scenarios_tested": 602952,
@@ -86,8 +86,8 @@
     "DUSKA": {
       "role": "القائد الذكي v13.1",
       "status": "working",
-      "stage": "🚦 BTC YELLOW",
-      "bubble": "🟡 متذبذب (-1.8%) • قناص القيعان فقط"
+      "stage": "🧠 سلّم BRAVA",
+      "bubble": "سلّم ETC-USD إلى BRAVA"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
@@ -97,9 +97,9 @@
     },
     "BRAVA": {
       "role": "انفجار الحيتان (20 ر.س)",
-      "status": "scanning",
-      "stage": "🔒 ينتظر الأخضر",
-      "bubble": "انفجار أخضر 45-66 💎"
+      "status": "working",
+      "stage": "⚙️ يدير الصفقة",
+      "bubble": "قنص ETC-USD (20 ر.س)"
     },
     "ORVEN": {
       "role": "فزعة الطوارئ (20 ر.س)",
