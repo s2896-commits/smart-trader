@@ -22,7 +22,7 @@
   "exam_target": 10,
   "btc_regime": "GREEN",
   "btc_regime_label": "🟢 صاعد (+7.5%) • البطلان مسموحان",
-  "btc_24h_chg": 7.46,
+  "btc_24h_chg": 7.55,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -32,18 +32,20 @@
     "Aroon Momentum"
   ],
   "vip_signal": {
-    "symbol": "ETC-USD",
-    "name": "إيثيريوم كلاسيك",
+    "symbol": "INJ-USD",
+    "name": "إنجيكتيف",
     "theory": "انفجار الحيتان 3x 💎",
     "score": 93,
-    "entry": 4.645,
+    "entry": 5.346,
     "tp1_pct": 1.6,
     "tp2_pct": 2.5,
     "sl_pct": -0.85,
     "status": "🟢 البوت دخلها الآن (20 ر.س)!",
-    "updated_at": "20:02"
+    "updated_at": "02:17"
   },
-  "coin_reputation": {},
+  "coin_reputation": {
+    "ETC-USD": -2
+  },
   "paused_pockets": {
     "scalp": false,
     "swing": false,
@@ -57,7 +59,9 @@
   "withdraw_history": [],
   "alerted_milestones": [],
   "ntfy_topic": "smax_trader_vip_999",
-  "banned": {},
+  "banned": {
+    "ETC-USD": "2026-12-07 14:16"
+  },
   "ban_ref": {},
   "elite_assets": [
     "BTC-USD",
@@ -69,12 +73,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+7%)",
-    "ETH (+10%)",
-    "NEAR (+11%)",
-    "XRP (+7%)",
-    "ZEC (+6%)",
-    "UNI (+9%)"
+    "BTC (+8%)",
+    "ETH (+8%)",
+    "SOL (+8%)",
+    "DOGE (+11%)",
+    "XRP (+5%)",
+    "UNI (+8%)"
   ],
   "radar_total_scanned": 794,
   "scenarios_tested": 602952,
@@ -87,7 +91,7 @@
       "role": "القائد الذكي v13.1",
       "status": "working",
       "stage": "🧠 سلّم BRAVA",
-      "bubble": "سلّم ETC-USD إلى BRAVA"
+      "bubble": "سلّم INJ-USD إلى BRAVA"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
@@ -99,7 +103,7 @@
       "role": "انفجار الحيتان (20 ر.س)",
       "status": "working",
       "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص ETC-USD (20 ر.س)"
+      "bubble": "قنص INJ-USD (20 ر.س)"
     },
     "ORVEN": {
       "role": "فزعة الطوارئ (20 ر.س)",
