@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+7.5%) • البطلان مسموحان",
-  "btc_24h_chg": 7.55,
+  "btc_regime_label": "🟢 صاعد (+6.5%) • البطلان مسموحان",
+  "btc_24h_chg": 6.52,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -44,7 +44,8 @@
     "updated_at": "02:17"
   },
   "coin_reputation": {
-    "ETC-USD": -2
+    "ETC-USD": -2,
+    "INJ-USD": -2
   },
   "paused_pockets": {
     "scalp": false,
@@ -60,7 +61,8 @@
   "alerted_milestones": [],
   "ntfy_topic": "smax_trader_vip_999",
   "banned": {
-    "ETC-USD": "2026-12-07 14:16"
+    "ETC-USD": "2026-12-07 14:16",
+    "INJ-USD": "2026-12-07 19:21"
   },
   "ban_ref": {},
   "elite_assets": [
@@ -73,25 +75,25 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+8%)",
-    "ETH (+8%)",
-    "SOL (+8%)",
-    "DOGE (+11%)",
-    "XRP (+5%)",
-    "UNI (+8%)"
+    "BTC (+7%)",
+    "ETH (+5%)",
+    "SOL (+4%)",
+    "DOGE (+9%)",
+    "XRP (+4%)",
+    "UNI (+6%)"
   ],
   "radar_total_scanned": 794,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "خوف بالسوق (8) 🛡️",
-  "last_win_toast": "🏁 بدأ امتحان v13.1 النظيف بـ 60.00 ر.س مع فرامل البيتكوين وفلتر ذيل الشمعة",
-  "best_theory": "قناص القيعان المرتدة 🎯",
+  "market_mood": "خوف بالسوق (6) 🛡️",
+  "last_win_toast": "🎯 FIL-USD جاب ربح صافي +0.12 ر.س!",
+  "best_theory": "انفجار الحيتان 3x 💎 (-0.12 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.1",
       "status": "working",
-      "stage": "🧠 سلّم BRAVA",
-      "bubble": "سلّم INJ-USD إلى BRAVA"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+6.5%) • البطلان مسموحان"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
@@ -102,8 +104,8 @@
     "BRAVA": {
       "role": "انفجار الحيتان (20 ر.س)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص INJ-USD (20 ر.س)"
+      "stage": "💎 نشط",
+      "bubble": "انفجار أخضر 45-66 💎"
     },
     "ORVEN": {
       "role": "فزعة الطوارئ (20 ر.س)",
