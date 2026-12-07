@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+6.5%) • البطلان مسموحان",
-  "btc_24h_chg": 6.52,
+  "btc_regime_label": "🟢 صاعد (+2.8%) • البطلان مسموحان",
+  "btc_24h_chg": 2.76,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -32,16 +32,16 @@
     "Aroon Momentum"
   ],
   "vip_signal": {
-    "symbol": "INJ-USD",
-    "name": "إنجيكتيف",
+    "symbol": "FIL-USD",
+    "name": "فايل كوين",
     "theory": "انفجار الحيتان 3x 💎",
-    "score": 93,
-    "entry": 5.346,
+    "score": 95,
+    "entry": 0.4148,
     "tp1_pct": 1.6,
     "tp2_pct": 2.5,
     "sl_pct": -0.85,
     "status": "🟢 البوت دخلها الآن (20 ر.س)!",
-    "updated_at": "02:17"
+    "updated_at": "18:57"
   },
   "coin_reputation": {
     "ETC-USD": -2,
@@ -61,7 +61,6 @@
   "alerted_milestones": [],
   "ntfy_topic": "smax_trader_vip_999",
   "banned": {
-    "ETC-USD": "2026-12-07 14:16",
     "INJ-USD": "2026-12-07 19:21"
   },
   "ban_ref": {},
@@ -75,25 +74,25 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+7%)",
-    "ETH (+5%)",
-    "SOL (+4%)",
-    "DOGE (+9%)",
-    "XRP (+4%)",
-    "UNI (+6%)"
+    "BTC (+3%)",
+    "ETH (+3%)",
+    "SOL (-0%)",
+    "XRP (+3%)",
+    "HYPE (-3%)",
+    "DOGE (+1%)"
   ],
   "radar_total_scanned": 794,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (6) 🛡️",
   "last_win_toast": "🎯 FIL-USD جاب ربح صافي +0.12 ر.س!",
-  "best_theory": "انفجار الحيتان 3x 💎 (-0.12 ر.س)",
+  "best_theory": "انفجار الحيتان 3x 💎 (-0.37 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.1",
       "status": "working",
-      "stage": "🚦 BTC GREEN",
-      "bubble": "🟢 صاعد (+6.5%) • البطلان مسموحان"
+      "stage": "🧠 سلّم BRAVA",
+      "bubble": "سلّم FIL-USD إلى BRAVA"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
@@ -104,8 +103,8 @@
     "BRAVA": {
       "role": "انفجار الحيتان (20 ر.س)",
       "status": "working",
-      "stage": "💎 نشط",
-      "bubble": "انفجار أخضر 45-66 💎"
+      "stage": "⚙️ يدير الصفقة",
+      "bubble": "قنص FIL-USD (20 ر.س)"
     },
     "ORVEN": {
       "role": "فزعة الطوارئ (20 ر.س)",
