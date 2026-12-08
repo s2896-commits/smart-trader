@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "YELLOW",
-  "btc_regime_label": "🟡 متذبذب (-0.5%) • قناص القيعان فقط",
-  "btc_24h_chg": -0.54,
+  "btc_regime": "RED",
+  "btc_regime_label": "🔴 هابط (-2.6%) • كاش 100%",
+  "btc_24h_chg": -2.59,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "جدار الحيتان (Order Block) 🐋",
@@ -47,7 +47,8 @@
     "ETC-USD": -2,
     "INJ-USD": -2,
     "ETH-USD": -2,
-    "FIL-USD": -2
+    "FIL-USD": -2,
+    "HBAR-USD": -2
   },
   "paused_pockets": {
     "scalp": false,
@@ -64,7 +65,8 @@
   "ntfy_topic": "smax_trader_vip_999",
   "banned": {
     "ETH-USD": "2026-12-08 19:56",
-    "FIL-USD": "2026-12-08 19:56"
+    "FIL-USD": "2026-12-08 19:56",
+    "HBAR-USD": "2026-12-09 07:32"
   },
   "ban_ref": {},
   "elite_assets": [
@@ -77,31 +79,31 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-1%)",
-    "ETH (-2%)",
-    "STRK (+11%)",
-    "SOL (-3%)",
-    "XRP (+1%)",
-    "NEAR (+3%)"
+    "BTC (-3%)",
+    "ETH (-3%)",
+    "SOL (-2%)",
+    "NEAR (+6%)",
+    "ZEC (-2%)",
+    "XRP (-0%)"
   ],
   "radar_total_scanned": 794,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (7) 🛡️",
   "last_win_toast": "🎯 FIL-USD جاب ربح صافي +0.12 ر.س!",
-  "best_theory": "انفجار الحيتان 3x 💎 (-0.37 ر.س)",
+  "best_theory": "انفجار الحيتان 3x 💎 (-1.30 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.1",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم HBAR-USD إلى KEST8"
+      "stage": "🚦 BTC RED",
+      "bubble": "🔴 هابط (-2.6%) • كاش 100%"
     },
     "KEST8": {
       "role": "قناص القيعان المشدد",
-      "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص HBAR-USD (20 ر.س)"
+      "status": "scanning",
+      "stage": "🛑 متوقف (BTC)",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (20 ر.س)",
