@@ -29,7 +29,7 @@ IGNORE_BASES = {
 
 TZ_SA = ZoneInfo("Asia/Riyadh")
 _scan_lock = threading.Lock()
-_news_cache = {"ts": 0, "score": 20, "mood": "فرامل البيتكوين v13.1b 🚦", "danger": False}
+_news_cache = {"ts": 0, "score": 20, "mood": "قناص القيعان v13.2 🎯", "danger": False}
 
 def is_clean_crypto_symbol(sym: str) -> bool:
     if not sym.isalpha() or sym in IGNORE_BASES or len(sym) > 5:
@@ -113,7 +113,7 @@ def check_news_and_mood():
     global _news_cache
     if time.time() - _news_cache["ts"] < 90:
         return _news_cache
-    score, danger, mood = 20, False, "فرامل البيتكوين v13.1b 🚦"
+    score, danger, mood = 20, False, "قناص القيعان v13.2 🎯"
     try:
         r = requests.get("https://api.alternative.me/fng/?limit=1", timeout=4)
         if r.status_code == 200:
@@ -126,7 +126,6 @@ def check_news_and_mood():
     return _news_cache
 
 def is_1h_anchor_bullish(df_1h):
-    """شرط اتجاه الساعة الصاعد لانفجار الحيتان."""
     if df_1h is None or len(df_1h) < 25:
         return False
     try:
@@ -140,7 +139,7 @@ def is_1h_anchor_bullish(df_1h):
         return False
 
 def is_1h_not_crashing(df_1h):
-    """شرط عدم الانهيار على الساعة لقناص القيعان (بدون التناقض مع القاع)."""
+    """شرط عدم الانهيار على الساعة لقناص القيعان."""
     if df_1h is None or len(df_1h) < 25:
         return False
     try:
@@ -158,68 +157,57 @@ def get_btc_regime(d_btc_1h, btc_24h_chg, btc_flash_drop):
     if btc_24h_chg <= -1.8 or btc_flash_drop <= -0.45 or (not btc_1h_ok and btc_24h_chg <= -1.0):
         return "RED", f"🔴 هابط ({btc_24h_chg:+.1f}%) • كاش 100%"
     if (btc_1h_ok and btc_24h_chg >= -0.2 and btc_flash_drop > -0.30) or btc_24h_chg >= 1.2:
-        return "GREEN", f"🟢 صاعد ({btc_24h_chg:+.1f}%) • البطلان مسموحان"
-    return "YELLOW", f"🟡 متذبذب ({btc_24h_chg:+.1f}%) • قناص القيعان فقط"
+        return "GREEN", f"🟢 صاعد ({btc_24h_chg:+.1f}%) • قناص القيعان نشط"
+    return "YELLOW", f"🟡 متذبذب ({btc_24h_chg:+.1f}%) • قناص القيعان نشط"
 
 def evaluate_squads(symbol, d, d_1h, btc_regime, btc_chg, btc_24h_chg, btc_flash_drop, news_info, cfg, brain, favs, summary, tf_mode="15m"):
-    """الإصدار v13.1b: فك تعارض الشروط مع الإبقاء الصارم على فرامل السوق الأحمر."""
+    """الإصدار v13.2: تشغيل KEST8 فقط بعد إيقاف BRAVA + مصعد ربح مفتوح."""
     if cfg.get("prep_withdraw_mode", False) or cfg.get("paused", False) or cfg.get("observer_mode", False):
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", 0.0
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", 0.0
     if btc_regime == "RED" or btc_flash_drop <= -0.45:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", 0.0
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", 0.0
 
     c, o, h, l = d["Close"].iloc[:-1], d["Open"].iloc[:-1], d["High"].iloc[:-1], d["Low"].iloc[:-1]
     v = d["Volume"].iloc[:-1] if "Volume" in d else pd.Series(1, index=c.index)
     if len(c) < 52:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", 0.0
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", 0.0
 
     sma20, sma50, rsi, atr_pct, vol_avg, aroon_up, aroon_dn, aroon_osc = indicators(d.iloc[:-1])
     price, prev = float(c.iloc[-1]), float(c.iloc[-2])
     cur_open, cur_high, cur_low = float(o.iloc[-1]), float(h.iloc[-1]), float(l.iloc[-1])
     cur_rsi = float(rsi.iloc[-1])
-    cur_sma20 = float(sma20.iloc[-1])
     cur_atr = max(0.55, min(float(atr_pct.iloc[-1] or 0.95), 2.8))
     cur_vol, avg_vol = float(v.iloc[-1] or 0), float(vol_avg.iloc[-1] or 1)
-    a_up, a_osc = float(aroon_up.iloc[-1]), float(aroon_osc.iloc[-1])
 
     prof = brain.get("asset_profiles", {}).get(symbol, {})
     if prof.get("isolated", False) or db.on_cooldown(symbol, cfg.get("cooldown_min", 30)):
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     # فلتر ذيل الشمعة: الإغلاق في النصف العلوي لتجنب مصائد البيع
     candle_rng = cur_high - cur_low
     close_pos = ((price - cur_low) / candle_rng) if candle_rng > 0 else 1.0
     if close_pos < 0.50:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     candle_jump = ((price - prev) / prev) * 100.0 if prev else 0.0
-    if candle_jump > 3.2 or cur_rsi > 68 or cur_vol < avg_vol * 0.75:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+    if candle_jump > 3.2 or cur_rsi > 50 or cur_vol < avg_vol * 0.75:
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     vol_ratio = cur_vol / max(avg_vol, 1e-9)
     low_14 = float(l.iloc[-14:].min()) if len(l) >= 14 else price
     bounce_from_low_pct = ((price - low_14) / low_14) * 100.0 if low_14 > 0 else 0.0
     green_bounce = (price > cur_open) and (price >= prev * 1.0003) and (0.10 <= bounce_from_low_pct <= 2.2)
 
-    theory = None
-    base_score = 60
-    helper_bot = "KEST8"
-
-    # 1. قناص القيعان المشدد: يعمل في الأخضر والأصفر بشرط عدم انهيار الساعة
+    # قناص القيعان فقط (تم إيقاف انفجار الحيتان BRAVA نهائياً في v13.2)
     if green_bounce and is_1h_not_crashing(d_1h) and btc_chg >= -0.35 and vol_ratio >= 0.85 and 22 <= cur_rsi <= 43:
         theory = "قناص القيعان المرتدة 🎯"
         base_score = 87 + (3 if cur_rsi <= 34 else 0) + (2 if btc_regime == "GREEN" else 0)
         helper_bot = "KEST8"
-    # 2. انفجار الحيتان 3x: مقيد بالسوق الأخضر فقط وبنطاق زخم واقعي (45-66)
-    elif btc_regime == "GREEN" and is_1h_anchor_bullish(d_1h) and vol_ratio >= 1.30 and a_up >= 70 and a_osc >= 20 and price >= cur_sma20 and price > cur_open and 45 <= cur_rsi <= 66:
-        theory = "انفجار الحيتان 3x 💎"
-        base_score = 88 + (3 if vol_ratio >= 1.75 else 0) + (2 if btc_24h_chg >= 1.0 else 0)
-        helper_bot = "BRAVA"
     else:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     if theory in cfg.get("disabled_theories", []):
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     rep_bonus = int(cfg.get("coin_reputation", {}).get(symbol, 0))
     base_score += max(-3, min(2, rep_bonus))
@@ -230,7 +218,7 @@ def evaluate_squads(symbol, d, d_1h, btc_regime, btc_chg, btc_24h_chg, btc_flash
     risk_mode = cfg.get("risk_mode", "medium")
     min_req = 89 if risk_mode == "low" else (84 if risk_mode == "high" else 87)
     if total_score < min_req:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     tanks = summary.get("tanks", {})
     normal_cash = float(tanks.get("normal_cash", 40.0))
@@ -243,7 +231,7 @@ def evaluate_squads(symbol, d, d_1h, btc_regime, btc_chg, btc_24h_chg, btc_flash
     tank_label = ""
 
     if normal_cash >= trade_unit - 0.5:
-        chosen_pocket = "scalp" if helper_bot == "KEST8" else "reserve"
+        chosen_pocket = "scalp"
         invest_size = min(trade_unit, normal_cash)
         tank_label = f"{helper_bot} • خزان باينانس ({invest_size:.0f} ر.س)"
     elif btc_regime == "GREEN" and total_score >= 93 and boost_cash >= trade_unit - 0.5:
@@ -251,13 +239,13 @@ def evaluate_squads(symbol, d, d_1h, btc_regime, btc_chg, btc_24h_chg, btc_flash
         invest_size = min(trade_unit, boost_cash)
         tank_label = f"ORVEN • خزان الفزعة ({invest_size:.0f} ر.س للمضمون 93%+ 🔥)"
     else:
-        return 0, "scalp", 0.0, 1.85, -1.05, "", "", price
+        return 0, "scalp", 0.0, 3.50, -1.05, "", "", price
 
     dynamic_sl = round(-max(0.85, min(1.10, cur_atr * 1.05)), 2)
-    tp_pct = round(max(1.55, min(2.60, cur_atr * 1.85)), 2)
+    tp_display = round(max(2.00, min(4.00, cur_atr * 2.20)), 2)
 
-    reason = f"[{theory}] ضمان {total_score}% ({tank_label}) | BTC {btc_regime} | إغلاق قوي {int(close_pos*100)}% | RSI {cur_rsi:.0f}"
-    return total_score, chosen_pocket, round(invest_size, 1), tp_pct, dynamic_sl, reason, theory, price
+    reason = f"[{theory}] ضمان {total_score}% ({tank_label}) | BTC {btc_regime} | مصعد مفتوح 🚀 | RSI {cur_rsi:.0f}"
+    return total_score, chosen_pocket, round(invest_size, 1), tp_display, dynamic_sl, reason, theory, price
 
 def fetch(symbols, period, interval):
     df = yf.download(list(symbols), period=period, interval=interval,
@@ -347,10 +335,10 @@ def _single_scan_pass():
     total_started = summ["stats"]["n"] + summ["open_count"]
 
     db.update_crew("DUSKA", "working", btc_regime_label[:35], stage=f"🚦 BTC {btc_regime}")
-    db.update_crew("KEST8", "working" if btc_regime != "RED" else "scanning", "قيعان متوازنة 22-43 🎯", stage="🎯 نشط" if btc_regime != "RED" else "🛑 متوقف (BTC)")
-    db.update_crew("BRAVA", "working" if btc_regime == "GREEN" else "scanning", "انفجار أخضر 45-66 💎", stage="💎 نشط" if btc_regime == "GREEN" else "🔒 ينتظر الأخضر")
+    db.update_crew("KEST8", "working" if btc_regime != "RED" else "scanning", "قيعان متوازنة 22-43 🎯", stage="🎯 البطل النشط" if btc_regime != "RED" else "🛑 متوقف (BTC)")
+    db.update_crew("BRAVA", "idle", "أُوقف بعد فشل v13.1", stage="⛔ معطّل")
     db.update_crew("ORVEN", "scanning", "خزان الفزعة (20 ر.س) 🔥", stage="⏳ ينتظر 93%+")
-    db.update_crew("MIRAX", "working", "درع 60د + قفل السلة +0.70 🛡️", stage="🛡️ درع 60 ر.س")
+    db.update_crew("MIRAX", "working", "مصعد مفتوح + مهلة 12س 🚀", stage="🛡️ مصعد مفتوح")
 
     if cfg.get("paused") or cfg.get("prep_withdraw_mode") or total_started >= db.EXAM_TARGET:
         return
@@ -367,7 +355,7 @@ def _single_scan_pass():
     favs = db.get_favorites_grouped()
     brain = db.get_brain()
 
-    db.log_thought("امتحان v13.1b 🚦", f"فحص {total_mkt_coins} عملة | {btc_regime_label} | التقدم ({summ['stats']['n']}/{db.EXAM_TARGET})", "info")
+    db.log_thought("امتحان v13.2 🎯", f"فحص {total_mkt_coins} عملة | {btc_regime_label} | التقدم ({summ['stats']['n']}/{db.EXAM_TARGET})", "info")
 
     candidates = []
     for s in active_symbols:
@@ -390,7 +378,7 @@ def _single_scan_pass():
         db.update_vip_signal(top[1], top[8], top[7], top[0], top[9], tp1=round(top[4], 1), tp2=round(top[4]*1.6, 1), sl=top[5], status=f"🟢 فرصة مرشحة ({btc_regime_label})")
 
     entries_this_scan = 0
-    max_per_scan = int(cfg.get("max_entries_per_scan", 2))
+    max_per_scan = int(cfg.get("max_entries_per_scan", 1))
 
     for score, s, pocket, size, tp_pct, sl_pct, reason, theory, label, cur_p in candidates:
         if entries_this_scan >= max_per_scan or len(open_syms) >= cfg.get("max_open", 3):
