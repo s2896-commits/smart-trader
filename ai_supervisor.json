@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "RED",
-  "btc_regime_label": "🔴 هابط (-2.0%) • كاش 100%",
-  "btc_24h_chg": -1.99,
+  "btc_regime": "GREEN",
+  "btc_regime_label": "🟢 صاعد (+1.7%) • قناص القيعان نشط",
+  "btc_24h_chg": 1.71,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -70,30 +70,30 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-2%)",
-    "ETH (-0%)",
-    "XRP (-2%)",
-    "STRK (+3%)",
-    "XAUT (-1%)",
-    "TRX (-0%)"
+    "ETH (+1%)",
+    "SOL (-0%)",
+    "ZEC (-2%)",
+    "LTC (+4%)",
+    "XRP (-0%)",
+    "NEAR (-1%)"
   ],
   "radar_total_scanned": 798,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "خوف بالسوق (5) 🛡️",
+  "market_mood": "خوف بالسوق (7) 🛡️",
   "last_win_toast": "🏁 بدأ امتحان v13.2 النظيف بـ 60.00 ر.س: KEST8 فقط + مصعد ربح مفتوح!",
   "best_theory": "قناص القيعان المرتدة 🎯",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🚦 BTC RED",
-      "bubble": "🔴 هابط (-2.0%) • كاش 100%"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+1.7%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
-      "status": "scanning",
-      "stage": "🛑 متوقف (BTC)",
+      "status": "working",
+      "stage": "🎯 البطل النشط",
       "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
