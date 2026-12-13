@@ -2,8 +2,8 @@
   "version": "v13.2 (قناص القيعان + المصعد المفتوح)",
   "capital_override": 60.0,
   "prep_withdraw_mode": false,
-  "highest_wallet": 60.0,
-  "ratchet_floor": 59.2,
+  "highest_wallet": 60.69,
+  "ratchet_floor": 59.89,
   "rsi_min": 20,
   "rsi_max": 45,
   "tp_pct": 3.5,
@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+2.3%) • قناص القيعان نشط",
-  "btc_24h_chg": 2.31,
+  "btc_regime_label": "🟢 صاعد (+2.1%) • قناص القيعان نشط",
+  "btc_24h_chg": 2.12,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -70,12 +70,10 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+2%)",
-    "ETH (+2%)",
-    "SOL (+2%)",
-    "ZEC (+4%)",
-    "XRP (+2%)",
-    "NEAR (-2%)"
+    "SOL (+0%)",
+    "HYPE (+3%)",
+    "ZEC (-2%)",
+    "NEAR (-1%)"
   ],
   "radar_total_scanned": 798,
   "scenarios_tested": 602952,
@@ -87,14 +85,14 @@
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم XLM-USD إلى KEST8"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+2.1%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص XLM-USD (20 ر.س)"
+      "stage": "🎯 البطل النشط",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
