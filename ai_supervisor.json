@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+5.0%) • قناص القيعان نشط",
-  "btc_24h_chg": 4.97,
+  "btc_regime_label": "🟢 صاعد (+1.7%) • قناص القيعان نشط",
+  "btc_24h_chg": 1.7,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -44,7 +44,9 @@
     "status": "🟢 البوت دخلها الآن (20 ر.س)!",
     "updated_at": "23:31"
   },
-  "coin_reputation": {},
+  "coin_reputation": {
+    "INJ-USD": -2
+  },
   "paused_pockets": {
     "scalp": false,
     "swing": false,
@@ -58,7 +60,9 @@
   "withdraw_history": [],
   "alerted_milestones": [],
   "ntfy_topic": "smax_trader_vip_999",
-  "banned": {},
+  "banned": {
+    "INJ-USD": "2026-12-18 14:51"
+  },
   "ban_ref": {},
   "elite_assets": [
     "BTC-USD",
@@ -70,12 +74,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+5%)",
-    "ETH (+10%)",
-    "SOL (+7%)",
-    "XRP (+7%)",
-    "ZEC (+6%)",
-    "DOGE (+8%)"
+    "BTC (+2%)",
+    "ETH (+6%)",
+    "SOL (+3%)",
+    "XRP (+4%)",
+    "DOGE (+3%)",
+    "HYPE (-2%)"
   ],
   "radar_total_scanned": 801,
   "scenarios_tested": 602952,
@@ -87,14 +91,14 @@
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم INJ-USD إلى KEST8"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+1.7%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص INJ-USD (20 ر.س)"
+      "stage": "🎯 البطل النشط",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
