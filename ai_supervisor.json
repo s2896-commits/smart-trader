@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+5.3%) • قناص القيعان نشط",
-  "btc_24h_chg": 5.28,
+  "btc_regime_label": "🟢 صاعد (+2.6%) • قناص القيعان نشط",
+  "btc_24h_chg": 2.56,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -33,16 +33,16 @@
     "Aroon Momentum"
   ],
   "vip_signal": {
-    "symbol": "FET-USD",
-    "name": "فيتش AI",
+    "symbol": "MANA-USD",
+    "name": "ديسنترالاند",
     "theory": "قناص القيعان المرتدة 🎯",
-    "score": 91,
-    "entry": 0.087,
+    "score": 89,
+    "entry": 0.0501,
     "tp1_pct": 2.0,
     "tp2_pct": 3.2,
     "sl_pct": -0.85,
     "status": "🟢 البوت دخلها الآن (20 ر.س)!",
-    "updated_at": "02:57"
+    "updated_at": "22:18"
   },
   "coin_reputation": {
     "INJ-USD": -2
@@ -72,31 +72,31 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "ETH (+6%)",
-    "UNI (+9%)",
-    "DOGE (+8%)",
-    "NEAR (+5%)",
-    "ZEC (+3%)",
-    "HYPE (+3%)"
+    "BTC (+3%)",
+    "ETH (+3%)",
+    "SOL (+3%)",
+    "ENA (+10%)",
+    "UNI (+7%)",
+    "DOGE (+5%)"
   ],
   "radar_total_scanned": 801,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (12) 🛡️",
-  "last_win_toast": "🚀 XLM-USD جاب ربح صافي +0.09 ر.س!",
+  "last_win_toast": "🚀 FET-USD جاب ربح صافي +0.38 ر.س!",
   "best_theory": "قناص القيعان المرتدة 🎯 (-1.03 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🚦 BTC GREEN",
-      "bubble": "🟢 صاعد (+5.3%) • قناص القيعان نشط"
+      "stage": "🧠 سلّم KEST8",
+      "bubble": "سلّم MANA-USD إلى KEST8"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "🎯 البطل النشط",
-      "bubble": "قيعان متوازنة 22-43 🎯"
+      "stage": "⚙️ يدير الصفقة",
+      "bubble": "قنص MANA-USD (20 ر.س)"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
