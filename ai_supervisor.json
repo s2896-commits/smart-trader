@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+2.6%) • قناص القيعان نشط",
-  "btc_24h_chg": 2.56,
+  "btc_regime_label": "🟢 صاعد (+2.9%) • قناص القيعان نشط",
+  "btc_24h_chg": 2.94,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -74,29 +74,29 @@
   "radar_discovered": [
     "BTC (+3%)",
     "ETH (+3%)",
-    "SOL (+3%)",
-    "ENA (+10%)",
-    "UNI (+7%)",
-    "DOGE (+5%)"
+    "SOL (+4%)",
+    "DOGE (+4%)",
+    "XRP (+3%)",
+    "NEAR (+3%)"
   ],
   "radar_total_scanned": 801,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (12) 🛡️",
   "last_win_toast": "🚀 FET-USD جاب ربح صافي +0.38 ر.س!",
-  "best_theory": "قناص القيعان المرتدة 🎯 (-1.03 ر.س)",
+  "best_theory": "قناص القيعان المرتدة 🎯 (-0.65 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم MANA-USD إلى KEST8"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+2.9%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص MANA-USD (20 ر.س)"
+      "stage": "🎯 البطل النشط",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
