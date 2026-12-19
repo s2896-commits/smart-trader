@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+2.2%) • قناص القيعان نشط",
-  "btc_24h_chg": 2.17,
+  "btc_regime_label": "🟢 صاعد (+5.1%) • قناص القيعان نشط",
+  "btc_24h_chg": 5.11,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -72,31 +72,31 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+2%)",
-    "ETH (+6%)",
-    "SOL (+3%)",
-    "HYPE (+6%)",
-    "NEAR (+6%)",
-    "ZEC (+3%)"
+    "BTC (+5%)",
+    "ETH (+9%)",
+    "SOL (+8%)",
+    "NEAR (+8%)",
+    "DOGE (+8%)",
+    "ZEC (+5%)"
   ],
   "radar_total_scanned": 801,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "خوف بالسوق (10) 🛡️",
+  "market_mood": "خوف بالسوق (12) 🛡️",
   "last_win_toast": "🚀 XLM-USD جاب ربح صافي +0.09 ر.س!",
   "best_theory": "قناص القيعان المرتدة 🎯 (-1.03 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم FET-USD إلى KEST8"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+5.1%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص FET-USD (20 ر.س)"
+      "stage": "🎯 البطل النشط",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
