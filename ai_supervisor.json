@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "YELLOW",
-  "btc_regime_label": "🟡 متذبذب (-0.5%) • قناص القيعان نشط",
-  "btc_24h_chg": -0.52,
+  "btc_regime_label": "🟡 متذبذب (-1.3%) • قناص القيعان نشط",
+  "btc_24h_chg": -1.33,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -33,16 +33,16 @@
     "Aroon Momentum"
   ],
   "vip_signal": {
-    "symbol": "ENA-USD",
-    "name": "ENA (سيولة باينانس 🎯)",
+    "symbol": "OP-USD",
+    "name": "أوبتيميزم",
     "theory": "قناص القيعان المرتدة 🎯",
     "score": 87,
-    "entry": 0.1283,
+    "entry": 0.0596,
     "tp1_pct": 2.0,
     "tp2_pct": 3.2,
-    "sl_pct": -0.85,
+    "sl_pct": -0.86,
     "status": "🟢 البوت دخلها الآن (20 ر.س)!",
-    "updated_at": "09:47"
+    "updated_at": "02:58"
   },
   "coin_reputation": {
     "INJ-USD": -2,
@@ -78,11 +78,11 @@
   ],
   "radar_discovered": [
     "BTC (-1%)",
-    "ETH (+0%)",
-    "SOL (+1%)",
-    "ZEC (+1%)",
-    "ENA (-1%)",
-    "NEAR (-1%)"
+    "ETH (-1%)",
+    "SOL (-1%)",
+    "ZEC (-2%)",
+    "XRP (-2%)",
+    "HYPE (+1%)"
   ],
   "radar_total_scanned": 801,
   "scenarios_tested": 602952,
@@ -94,14 +94,14 @@
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🚦 BTC YELLOW",
-      "bubble": "🟡 متذبذب (-0.5%) • قناص القيعان نشط"
+      "stage": "🧠 سلّم KEST8",
+      "bubble": "سلّم OP-USD إلى KEST8"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "🎯 البطل النشط",
-      "bubble": "قيعان متوازنة 22-43 🎯"
+      "stage": "⚙️ يدير الصفقة",
+      "bubble": "قنص OP-USD (20 ر.س)"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
