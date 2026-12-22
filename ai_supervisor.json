@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "RED",
-  "btc_regime_label": "🔴 هابط (-3.2%) • كاش 100%",
-  "btc_24h_chg": -3.18,
+  "btc_regime": "YELLOW",
+  "btc_regime_label": "🟡 متذبذب (-0.6%) • قناص القيعان نشط",
+  "btc_24h_chg": -0.57,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -74,27 +74,29 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-3%)",
-    "SOL (-3%)",
-    "HYPE (-3%)"
+    "BTC (-1%)",
+    "ETH (-0%)",
+    "SOL (-2%)",
+    "HYPE (-3%)",
+    "XRP (-2%)"
   ],
   "radar_total_scanned": 801,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "خوف بالسوق (14) 🛡️",
+  "market_mood": "خوف بالسوق (12) 🛡️",
   "last_win_toast": "🚀 OP-USD جاب ربح صافي +0.18 ر.س!",
   "best_theory": "قناص القيعان المرتدة 🎯 (-1.09 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🚦 BTC RED",
-      "bubble": "🔴 هابط (-3.2%) • كاش 100%"
+      "stage": "🚦 BTC YELLOW",
+      "bubble": "🟡 متذبذب (-0.6%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
-      "status": "scanning",
-      "stage": "🛑 متوقف (BTC)",
+      "status": "working",
+      "stage": "🎯 البطل النشط",
       "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
