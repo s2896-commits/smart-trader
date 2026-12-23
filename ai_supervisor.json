@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+3.8%) • قناص القيعان نشط",
-  "btc_24h_chg": 3.75,
+  "btc_regime_label": "🟢 صاعد (+3.6%) • قناص القيعان نشط",
+  "btc_24h_chg": 3.64,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -75,13 +75,13 @@
   ],
   "radar_discovered": [
     "BTC (+4%)",
-    "ETH (+1%)",
-    "SOL (+1%)",
-    "XRP (+1%)",
-    "DOGE (+3%)",
-    "HYPE (+2%)"
+    "ETH (+3%)",
+    "SOL (+2%)",
+    "XRP (+3%)",
+    "DOGE (+4%)",
+    "NEAR (+1%)"
   ],
-  "radar_total_scanned": 801,
+  "radar_total_scanned": 804,
   "scenarios_tested": 602952,
   "daily_score": 100,
   "market_mood": "خوف بالسوق (10) 🛡️",
@@ -91,14 +91,14 @@
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم NEAR-USD إلى KEST8"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+3.6%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص NEAR-USD (20 ر.س)"
+      "stage": "🎯 البطل النشط",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
