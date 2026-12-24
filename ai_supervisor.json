@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+1.8%) • قناص القيعان نشط",
-  "btc_24h_chg": 1.77,
+  "btc_regime_label": "🟢 صاعد (+6.1%) • قناص القيعان نشط",
+  "btc_24h_chg": 6.08,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -75,8 +75,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "ENA (+10%)",
-    "ZEC (+2%)"
+    "BTC (+6%)",
+    "ETH (+5%)",
+    "ZEC (+11%)",
+    "SOL (+5%)",
+    "ENA (+8%)",
+    "NEAR (+5%)"
   ],
   "radar_total_scanned": 804,
   "scenarios_tested": 602952,
@@ -89,7 +93,7 @@
       "role": "القائد الذكي v13.2",
       "status": "working",
       "stage": "🚦 BTC GREEN",
-      "bubble": "🟢 صاعد (+1.8%) • قناص القيعان نشط"
+      "bubble": "🟢 صاعد (+6.1%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
