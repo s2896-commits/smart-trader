@@ -20,9 +20,9 @@
   "risk_mode": "medium",
   "paused": false,
   "exam_target": 10,
-  "btc_regime": "YELLOW",
-  "btc_regime_label": "🟡 متذبذب (-0.3%) • قناص القيعان نشط",
-  "btc_24h_chg": -0.29,
+  "btc_regime": "GREEN",
+  "btc_regime_label": "🟢 صاعد (+1.8%) • قناص القيعان نشط",
+  "btc_24h_chg": 1.77,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -63,9 +63,7 @@
   "withdraw_history": [],
   "alerted_milestones": [],
   "ntfy_topic": "smax_trader_vip_999",
-  "banned": {
-    "NEAR-USD": "2026-12-24 07:48"
-  },
+  "banned": {},
   "ban_ref": {},
   "elite_assets": [
     "BTC-USD",
@@ -77,12 +75,8 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-0%)",
-    "ETH (+0%)",
-    "ENA (+6%)",
-    "SOL (+0%)",
-    "HYPE (+2%)",
-    "NEAR (+1%)"
+    "ENA (+10%)",
+    "ZEC (+2%)"
   ],
   "radar_total_scanned": 804,
   "scenarios_tested": 602952,
@@ -94,8 +88,8 @@
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🚦 BTC YELLOW",
-      "bubble": "🟡 متذبذب (-0.3%) • قناص القيعان نشط"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+1.8%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
