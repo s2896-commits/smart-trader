@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+6.1%) • قناص القيعان نشط",
-  "btc_24h_chg": 6.08,
+  "btc_regime_label": "🟢 صاعد (+3.5%) • قناص القيعان نشط",
+  "btc_24h_chg": 3.45,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -33,16 +33,16 @@
     "Aroon Momentum"
   ],
   "vip_signal": {
-    "symbol": "NEAR-USD",
-    "name": "نير بروتوكول",
+    "symbol": "ARB11841-USD",
+    "name": "أربيتروم",
     "theory": "قناص القيعان المرتدة 🎯",
-    "score": 89,
-    "entry": 2.1544,
-    "tp1_pct": 2.2,
-    "tp2_pct": 3.6,
-    "sl_pct": -1.06,
+    "score": 91,
+    "entry": 0.1062,
+    "tp1_pct": 2.0,
+    "tp2_pct": 3.2,
+    "sl_pct": -0.89,
     "status": "🟢 البوت دخلها الآن (20 ر.س)!",
-    "updated_at": "05:49"
+    "updated_at": "00:14"
   },
   "coin_reputation": {
     "INJ-USD": -2,
@@ -75,12 +75,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+6%)",
-    "ETH (+5%)",
-    "ZEC (+11%)",
-    "SOL (+5%)",
-    "ENA (+8%)",
-    "NEAR (+5%)"
+    "BTC (+3%)",
+    "ETH (+2%)",
+    "SOL (+2%)",
+    "ZEC (+6%)",
+    "XRP (+4%)",
+    "ENA (+2%)"
   ],
   "radar_total_scanned": 804,
   "scenarios_tested": 602952,
@@ -92,14 +92,14 @@
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🚦 BTC GREEN",
-      "bubble": "🟢 صاعد (+6.1%) • قناص القيعان نشط"
+      "stage": "🧠 سلّم KEST8",
+      "bubble": "سلّم ARB11841-USD إلى KEST8"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "🎯 البطل النشط",
-      "bubble": "قيعان متوازنة 22-43 🎯"
+      "stage": "⚙️ يدير الصفقة",
+      "bubble": "قنص ARB11841-USD (20 ر.س)"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
