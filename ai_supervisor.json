@@ -21,8 +21,8 @@
   "paused": false,
   "exam_target": 10,
   "btc_regime": "GREEN",
-  "btc_regime_label": "🟢 صاعد (+3.5%) • قناص القيعان نشط",
-  "btc_24h_chg": 3.45,
+  "btc_regime_label": "🟢 صاعد (+4.7%) • قناص القيعان نشط",
+  "btc_24h_chg": 4.68,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -75,31 +75,31 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (+3%)",
+    "BTC (+5%)",
     "ETH (+2%)",
-    "SOL (+2%)",
-    "ZEC (+6%)",
-    "XRP (+4%)",
-    "ENA (+2%)"
+    "SOL (+4%)",
+    "XRP (+5%)",
+    "ENA (+4%)",
+    "HYPE (+2%)"
   ],
   "radar_total_scanned": 804,
   "scenarios_tested": 602952,
   "daily_score": 100,
-  "market_mood": "خوف بالسوق (13) 🛡️",
+  "market_mood": "خوف بالسوق (15) 🛡️",
   "last_win_toast": "🚀 OP-USD جاب ربح صافي +0.18 ر.س!",
   "best_theory": "قناص القيعان المرتدة 🎯 (-1.13 ر.س)",
   "crew_state": {
     "DUSKA": {
       "role": "القائد الذكي v13.2",
       "status": "working",
-      "stage": "🧠 سلّم KEST8",
-      "bubble": "سلّم ARB11841-USD إلى KEST8"
+      "stage": "🚦 BTC GREEN",
+      "bubble": "🟢 صاعد (+4.7%) • قناص القيعان نشط"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
       "status": "working",
-      "stage": "⚙️ يدير الصفقة",
-      "bubble": "قنص ARB11841-USD (20 ر.س)"
+      "stage": "🎯 البطل النشط",
+      "bubble": "قيعان متوازنة 22-43 🎯"
     },
     "BRAVA": {
       "role": "انفجار الحيتان (معطّل)",
