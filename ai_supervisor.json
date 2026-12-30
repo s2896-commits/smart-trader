@@ -21,8 +21,8 @@
   "paused": true,
   "exam_target": 10,
   "btc_regime": "RED",
-  "btc_regime_label": "🔴 هابط (-1.3%) • كاش 100%",
-  "btc_24h_chg": -1.3,
+  "btc_regime_label": "🔴 هابط (-1.8%) • كاش 100%",
+  "btc_24h_chg": -1.77,
   "stoploss_guard_until": "",
   "disabled_theories": [
     "انفجار الحيتان 3x 💎",
@@ -79,12 +79,12 @@
     "INJ-USD"
   ],
   "radar_discovered": [
-    "BTC (-1%)",
-    "ETH (-1%)",
+    "BTC (-2%)",
+    "ETH (-2%)",
     "ZEC (+7%)",
-    "STRK (+8%)",
-    "NEAR (+6%)",
-    "XRP (-2%)"
+    "XRP (-3%)",
+    "NEAR (+3%)",
+    "SOL (-1%)"
   ],
   "radar_total_scanned": 804,
   "scenarios_tested": 602952,
@@ -97,7 +97,7 @@
       "role": "القائد الذكي v13.2",
       "status": "working",
       "stage": "🚦 BTC RED",
-      "bubble": "🔴 هابط (-1.3%) • كاش 100%"
+      "bubble": "🔴 هابط (-1.8%) • كاش 100%"
     },
     "KEST8": {
       "role": "قناص القيعان (القائد الوحيد)",
